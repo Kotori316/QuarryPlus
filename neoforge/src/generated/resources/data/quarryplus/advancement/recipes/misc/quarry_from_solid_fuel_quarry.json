@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "quarryplus:quarry_from_solid_fuel_quarry"
+        "recipes": "quarryplus:quarry_from_solid_fuel_quarry"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
