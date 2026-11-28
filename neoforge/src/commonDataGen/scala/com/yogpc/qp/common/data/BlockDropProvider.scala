@@ -27,6 +27,7 @@ class BlockDropProvider(context: LootTableSubProvider.Context) extends BlockLoot
 
     Seq(
       holder.quarryBlock().get(),
+      holder.solidFuelQuarryBlock().get(),
       holder.advQuarryBlock().get(),
       holder.advPumpBlock().get(),
     ).foreach(b => add(b, createSingleItemTable(b).apply(MachineLootFunction.builder())))
