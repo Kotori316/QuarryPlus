@@ -25,7 +25,7 @@ public record TestQuarryConfig(
         return new TestQuarryConfig(
             false,
             false,
-            new PowerMap(PowerMap.Default.QUARRY, PowerMap.Default.ADV_QUARRY, PowerMap.Default.ADV_PUMP),
+            new PowerMap(PowerMap.Default.QUARRY, PowerMap.Default.SOLID_FUEL_QUARRY, PowerMap.Default.ADV_QUARRY, PowerMap.Default.ADV_PUMP),
             new EnableMap(new HashMap<>()),
             1d / 16d,
             false,

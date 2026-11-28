@@ -4,18 +4,28 @@ import com.yogpc.qp.PlatformAccess;
 import com.yogpc.qp.machine.PowerMap;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CookingFuel;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Optional;
 import java.util.stream.Stream;
 
 public abstract class SolidFuelQuarryEntity extends QuarryEntity {
@@ -96,15 +106,33 @@ public abstract class SolidFuelQuarryEntity extends QuarryEntity {
         return 0;
     }
 
+    /**
+     * Burn time of the stack as a fuel. In 26.3 or later, it is defined by {@link DataComponents#COOKING_FUEL} and resolved with a loot context.
+     * The context is the same as the one of furnaces, except for the platform specific parameters.
+     *
+     * @return the burn time in tick. 0 if the stack is not a fuel.
+     */
+    int burnTime(ServerLevel level, ItemStack stack) {
+        var context = new LootContext.Builder(
+            new LootParams.Builder(level)
+                .withParameter(LootContextParams.BLOCK_STATE, this.getBlockState())
+                .withParameter(LootContextParams.BLOCK_ENTITY, this)
+                .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(this.getBlockPos()))
+                .withParameter(LootContextParams.CONTAINER, this.fuelContainer)
+                .create(LootContextParamSets.CONTAINER_PROCESS)
+        ).create(Optional.empty());
+        return ResolvableInt.getFromItem(stack, DataComponents.COOKING_FUEL, CookingFuel::burnTime, context, 0);
+    }
+
     @SuppressWarnings("unused")
     static void tickFuel(Level level, BlockPos pos, BlockState state, SolidFuelQuarryEntity quarry) {
-        if (level.isClientSide() || !quarry.enabled) return;
+        if (!(level instanceof ServerLevel serverLevel) || !quarry.enabled) return;
         var generationSpeed = quarry.powerMap().generationSpeed();
         if (generationSpeed <= 0) return;
         var tickEnergy = (long) (generationSpeed * ONE_FE);
         if (quarry.fuelCount <= 0) {
             var fuel = quarry.fuelContainer.getItem(0);
-            int burnTime = PlatformAccess.getAccess().itemAccess().getBurnTime(fuel, level);
+            int burnTime = quarry.burnTime(serverLevel, fuel);
             if (burnTime > 0) {
                 // fuelCount is the number of ticks to generate energy: (total energy of the fuel) / (energy generated in a tick)
                 quarry.fuelCount += (int) (burnTime * TOTAL_FE_PER_BURN_TICK / generationSpeed);
@@ -145,7 +173,11 @@ public abstract class SolidFuelQuarryEntity extends QuarryEntity {
 
         @Override
         public boolean canPlaceItem(int slot, ItemStack stack) {
-            return entity.level != null && PlatformAccess.getAccess().itemAccess().getBurnTime(stack, entity.level) > 0;
+            if (entity.level instanceof ServerLevel serverLevel) {
+                return entity.burnTime(serverLevel, stack) > 0;
+            }
+            // In client, the burn time can't be resolved because it requires a loot context. So the existence of the component is used instead.
+            return stack.has(DataComponents.COOKING_FUEL);
         }
     }
 }

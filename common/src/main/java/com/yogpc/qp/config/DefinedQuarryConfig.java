@@ -38,6 +38,7 @@ public final class DefinedQuarryConfig implements QuarryConfig {
 
         definer.push("powerMap");
         this.quarryPowerMap = defineInRecord(definer, "quarry", PowerMap.Default.QUARRY);
+        this.solidFuelQuarryPowerMap = defineInRecord(definer, "solidFuelQuarry", PowerMap.Default.SOLID_FUEL_QUARRY);
         this.advQuarryPowerMap = defineInRecord(definer, "advQuarry", PowerMap.Default.ADV_QUARRY);
         this.advPumpPowerMap = defineInRecord(definer, "advPump", PowerMap.Default.ADV_PUMP);
         definer.pop();
@@ -59,6 +60,8 @@ public final class DefinedQuarryConfig implements QuarryConfig {
     private final BooleanSupplier digFromMaxY;
     /// Key is the name of the record component in [PowerMap.Quarry].
     private final Map<String, DoubleSupplier> quarryPowerMap;
+    /// Key is the name of the record component in [PowerMap.SolidFuelQuarry].
+    private final Map<String, DoubleSupplier> solidFuelQuarryPowerMap;
     /// Key is the name of the record component in [PowerMap.AdvQuarry].
     private final Map<String, DoubleSupplier> advQuarryPowerMap;
     /// Key is the name of the record component in [PowerMap.AdvPump].
@@ -80,6 +83,7 @@ public final class DefinedQuarryConfig implements QuarryConfig {
     public PowerMap powerMap() {
         var map = Map.of(
                 "quarry", quarryPowerMap,
+                "solidFuelQuarry", solidFuelQuarryPowerMap,
                 "advQuarry", advQuarryPowerMap,
                 "advPump", advPumpPowerMap
             ).entrySet().stream()

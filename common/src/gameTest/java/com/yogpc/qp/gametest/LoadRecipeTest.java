@@ -194,7 +194,7 @@ public final class LoadRecipeTest {
     }
 
     private static ItemStack pickaxeForQuarry() {
-        if (PlatformAccess.getAccess().platformName().equalsIgnoreCase("fabric")) {
+        if (PlatformAccess.getAccess().platformName().isFabric()) {
             return Items.GOLDEN_PICKAXE.getDefaultInstance();
         } else {
             return Items.DIAMOND_PICKAXE.getDefaultInstance();

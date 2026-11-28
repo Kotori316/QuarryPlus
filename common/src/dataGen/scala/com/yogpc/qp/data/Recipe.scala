@@ -107,7 +107,7 @@ class Recipe(ingredientProvider: IngredientProvider, recipeContext: BootstrapCon
       .pattern("oQo")
       .pattern("RrR")
       .unlockedBy(PlatformAccess.getAccess.registerObjects().solidFuelQuarryBlock().get())
-      .save(recipeOutput, modLocKey(QuarryBlock.NAME + "_from_" + SolidFuelQuarryBlock.NAME))
+      .save(output, modLocKey(QuarryBlock.NAME + "_from_" + SolidFuelQuarryBlock.NAME))
 
     shaped(RecipeCategory.MISC, PlatformAccess.getAccess.registerObjects().solidFuelQuarryBlock().get())
       .define('D', Items.FURNACE)
@@ -121,7 +121,7 @@ class Recipe(ingredientProvider: IngredientProvider, recipeContext: BootstrapCon
       .pattern("iRm")
       .unlockedBy(ip.markerTag)
       .unlockedBy(Items.FURNACE)
-      .save(recipeOutput)
+      .save(output)
 
     shaped(RecipeCategory.MISC, quarryItem("status_checker"))
       .define('g', ip.glass)
