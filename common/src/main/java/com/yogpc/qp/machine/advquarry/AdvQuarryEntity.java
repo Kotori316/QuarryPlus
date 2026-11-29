@@ -112,7 +112,7 @@ public abstract class AdvQuarryEntity extends PowerEntity implements ClientSync 
     }
 
     @Override
-    protected void loadAdditional(ValueInput input) {
+    protected void loadAdditional(@NotNull ValueInput input) {
         super.loadAdditional(input);
         fromClientTag(input);
         var current = input.read("targetPos", BlockPos.CODEC).orElse(null);
@@ -125,7 +125,7 @@ public abstract class AdvQuarryEntity extends PowerEntity implements ClientSync 
     }
 
     @Override
-    protected void saveAdditional(ValueOutput output) {
+    protected void saveAdditional(@NotNull ValueOutput output) {
         super.saveAdditional(output);
         toClientTag(output);
         output.store("workConfig", WorkConfig.CODEC.codec(), workConfig);

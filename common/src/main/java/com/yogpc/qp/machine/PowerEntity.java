@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.VisibleForTesting;
 
 import java.util.Objects;
@@ -36,14 +37,14 @@ public abstract class PowerEntity extends QpEntity {
     }
 
     @Override
-    protected void saveAdditional(ValueOutput output) {
+    protected void saveAdditional(@NotNull ValueOutput output) {
         super.saveAdditional(output);
         output.putLong("energy", energy);
         output.putLong("maxEnergy", maxEnergy);
     }
 
     @Override
-    protected void loadAdditional(ValueInput input) {
+    protected void loadAdditional(@NotNull ValueInput input) {
         super.loadAdditional(input);
         energy = input.getLongOr("energy", 0);
         setMaxEnergy(input.getLongOr("maxEnergy", 0));
@@ -141,7 +142,7 @@ public abstract class PowerEntity extends QpEntity {
     }
 
     public static BlockEntityTicker<PowerEntity> logTicker() {
-        return (w, p, s, blockEntity) -> blockEntity.energyCounter.logOutput(blockEntity.timeProvider.getAsLong());
+        return (_, _, _, blockEntity) -> blockEntity.energyCounter.logOutput(blockEntity.timeProvider.getAsLong());
     }
 
 }

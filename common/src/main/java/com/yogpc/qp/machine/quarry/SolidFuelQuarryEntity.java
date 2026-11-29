@@ -54,14 +54,14 @@ public abstract class SolidFuelQuarryEntity extends QuarryEntity {
     }
 
     @Override
-    protected void saveAdditional(ValueOutput output) {
+    protected void saveAdditional(@NotNull ValueOutput output) {
         super.saveAdditional(output);
         fuelContainer.storeAsItemList(output.list("fuelContainer", ItemStack.CODEC));
         output.putInt("fuelCount", fuelCount);
     }
 
     @Override
-    protected void loadAdditional(ValueInput input) {
+    protected void loadAdditional(@NotNull ValueInput input) {
         super.loadAdditional(input);
         fuelContainer.fromItemList(input.listOrEmpty("fuelContainer", ItemStack.CODEC));
         fuelCount = input.getIntOr("fuelCount", 0);

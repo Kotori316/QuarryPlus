@@ -207,7 +207,7 @@ public abstract class AdvPumpEntity extends PowerEntity implements ClientSync {
     }
 
     @Override
-    protected void loadAdditional(ValueInput input) {
+    protected void loadAdditional(@NotNull ValueInput input) {
         super.loadAdditional(input);
         fromClientTag(input);
         currentY = input.getIntOr("currentY", currentY);
@@ -218,7 +218,7 @@ public abstract class AdvPumpEntity extends PowerEntity implements ClientSync {
     }
 
     @Override
-    protected void saveAdditional(ValueOutput output) {
+    protected void saveAdditional(@NotNull ValueOutput output) {
         super.saveAdditional(output);
         toClientTag(output);
         output.putInt("currentY", currentY);

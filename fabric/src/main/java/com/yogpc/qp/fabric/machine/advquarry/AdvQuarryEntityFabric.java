@@ -26,13 +26,13 @@ public final class AdvQuarryEntityFabric extends AdvQuarryEntity implements ExpM
     }
 
     @Override
-    protected void saveAdditional(ValueOutput output) {
+    protected void saveAdditional(@NotNull ValueOutput output) {
         super.saveAdditional(output);
         output.putInt("collectedExp", collectedExp);
     }
 
     @Override
-    protected void loadAdditional(ValueInput input) {
+    protected void loadAdditional(@NotNull ValueInput input) {
         super.loadAdditional(input);
         collectedExp = input.getIntOr("collectedExp", collectedExp);
     }
@@ -50,13 +50,13 @@ public final class AdvQuarryEntityFabric extends AdvQuarryEntity implements ExpM
     }
 
     @Override
-    protected void applyImplicitComponents(DataComponentGetter dataComponentGetter) {
+    protected void applyImplicitComponents(@NotNull DataComponentGetter dataComponentGetter) {
         super.applyImplicitComponents(dataComponentGetter);
         shouldRemoveBedrock = dataComponentGetter.getOrDefault(QuarryDataComponents.QUARRY_REMOVE_BEDROCK_COMPONENT, Boolean.FALSE);
     }
 
     @Override
-    protected void collectImplicitComponents(DataComponentMap.Builder components) {
+    protected void collectImplicitComponents(@NotNull DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
         if (shouldRemoveBedrock) {
             components.set(QuarryDataComponents.QUARRY_REMOVE_BEDROCK_COMPONENT, true);
