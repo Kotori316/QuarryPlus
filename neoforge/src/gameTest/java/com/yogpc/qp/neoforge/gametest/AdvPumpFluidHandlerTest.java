@@ -9,7 +9,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
@@ -44,7 +44,7 @@ public final class AdvPumpFluidHandlerTest {
 
         int inserted;
         try (var tx = Transaction.openRoot()) {
-            inserted = handler.insert(FluidResource.of(Fluids.WATER), FluidType.BUCKET_VOLUME, tx);
+            inserted = handler.insert(FluidResource.of(Fluids.WATER), FluidInstance.BUCKET_VOLUME, tx);
             tx.commit();
         }
 
@@ -60,11 +60,11 @@ public final class AdvPumpFluidHandlerTest {
 
         int extracted;
         try (var tx = Transaction.openRoot()) {
-            extracted = handler.extract(FluidResource.of(Fluids.WATER), FluidType.BUCKET_VOLUME, tx);
+            extracted = handler.extract(FluidResource.of(Fluids.WATER), FluidInstance.BUCKET_VOLUME, tx);
             tx.commit();
         }
 
-        assertEquals(FluidType.BUCKET_VOLUME, extracted, "The full bucket's worth must be extractable in one call");
+        assertEquals(FluidInstance.BUCKET_VOLUME, extracted, "The full bucket's worth must be extractable in one call");
         assertEquals(0, storage.getFluidCount(Fluids.WATER), "The extracted fluid must actually leave storage");
         helper.succeed();
     }
@@ -75,7 +75,7 @@ public final class AdvPumpFluidHandlerTest {
         var handler = new AdvPumpFluidHandler<>(ACCESSOR, new MachineStorageHolder.Constant(storage));
 
         try (var tx = Transaction.openRoot()) {
-            handler.extract(FluidResource.of(Fluids.WATER), FluidType.BUCKET_VOLUME, tx);
+            handler.extract(FluidResource.of(Fluids.WATER), FluidInstance.BUCKET_VOLUME, tx);
             // Not committed -> the extraction must be rolled back
         }
 

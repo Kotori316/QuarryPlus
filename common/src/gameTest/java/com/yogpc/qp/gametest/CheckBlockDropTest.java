@@ -8,6 +8,7 @@ import com.yogpc.qp.machine.misc.SoftBlock;
 import com.yogpc.qp.machine.storage.DebugStorageBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
@@ -34,7 +35,7 @@ public final class CheckBlockDropTest {
                     var b = e.getValue();
                     g.setBlock(pos, b);
                     assertInstanceOf(b.getClass(), g.getBlockState(pos).getBlock());
-                    var drops = Block.getDrops(g.getBlockState(pos), g.getLevel(), g.absolutePos(pos), g.getLevel().getBlockEntity(g.absolutePos(pos)));
+                    var drops = Block.getDrops(g.getBlockState(pos), g.getLevel(), g.absolutePos(pos), g.getLevel().getBlockEntity(g.absolutePos(pos)), null, ItemStack.EMPTY);
                     if (EXCEPT.contains(e.getKey().identifier().getPath())) {
                         assertTrue(drops.isEmpty(), "Drop items must be empty for %s".formatted(e.getKey()));
                     } else {

@@ -33,7 +33,7 @@ public final class PlaceSolidFuelQuarryTest {
 
     public static void checkDrop(GameTestHelper helper) {
         helper.setBlock(base, PlatformAccess.getAccess().registerObjects().solidFuelQuarryBlock().get());
-        var drop = Block.getDrops(helper.getBlockState(base), helper.getLevel(), helper.absolutePos(base), helper.getBlockEntity(base, BlockEntity.class));
+        var drop = Block.getDrops(helper.getBlockState(base), helper.getLevel(), helper.absolutePos(base), helper.getBlockEntity(base, BlockEntity.class), null, ItemStack.EMPTY);
         assertFalse(drop.isEmpty());
         assertInstanceOf(QuarryItem.class, drop.getFirst().getItem());
         assertFalse(drop.getFirst().isEnchanted());

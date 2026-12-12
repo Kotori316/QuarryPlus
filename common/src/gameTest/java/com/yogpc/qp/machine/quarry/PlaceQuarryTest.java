@@ -30,7 +30,7 @@ public final class PlaceQuarryTest {
 
     public static void checkDropNormal(GameTestHelper helper) {
         helper.setBlock(base, PlatformAccess.getAccess().registerObjects().quarryBlock().get());
-        var drop = Block.getDrops(helper.getBlockState(base), helper.getLevel(), helper.absolutePos(base), helper.getBlockEntity(base, QuarryEntity.class));
+        var drop = Block.getDrops(helper.getBlockState(base), helper.getLevel(), helper.absolutePos(base), helper.getBlockEntity(base, QuarryEntity.class), null, ItemStack.EMPTY);
         assertFalse(drop.isEmpty());
         var quarryStack = drop.getFirst();
         assertInstanceOf(QuarryItem.class, quarryStack.getItem());
@@ -44,7 +44,7 @@ public final class PlaceQuarryTest {
         mutable.set(GameTestFunctions.getEnchantment(helper, Enchantments.EFFICIENCY), 3);
         helper.getBlockEntity(base, QuarryEntity.class).setEnchantments(mutable.toImmutable());
 
-        var drop = Block.getDrops(helper.getBlockState(base), helper.getLevel(), helper.absolutePos(base), helper.getBlockEntity(base, QuarryEntity.class));
+        var drop = Block.getDrops(helper.getBlockState(base), helper.getLevel(), helper.absolutePos(base), helper.getBlockEntity(base, QuarryEntity.class), null, ItemStack.EMPTY);
         assertFalse(drop.isEmpty());
         var quarryStack = drop.getFirst();
         assertInstanceOf(QuarryItem.class, quarryStack.getItem());
@@ -61,7 +61,7 @@ public final class PlaceQuarryTest {
         mutable.set(GameTestFunctions.getEnchantment(helper, Enchantments.UNBREAKING), 3);
         helper.getBlockEntity(base, QuarryEntity.class).setEnchantments(mutable.toImmutable());
 
-        var drop = Block.getDrops(helper.getBlockState(base), helper.getLevel(), helper.absolutePos(base), helper.getBlockEntity(base, QuarryEntity.class));
+        var drop = Block.getDrops(helper.getBlockState(base), helper.getLevel(), helper.absolutePos(base), helper.getBlockEntity(base, QuarryEntity.class), null, ItemStack.EMPTY);
         var quarryStack = drop.getFirst();
         assertInstanceOf(QuarryItem.class, quarryStack.getItem());
         assertTrue(quarryStack.isEnchanted());

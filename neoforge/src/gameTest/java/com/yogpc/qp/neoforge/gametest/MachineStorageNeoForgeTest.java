@@ -13,7 +13,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 
 import java.util.List;
@@ -49,7 +49,7 @@ public final class MachineStorageNeoForgeTest {
         assertFalse(handler.getResource(0).isEmpty(), "Storage must have valid fluid");
         var fluid = handler.getResource(0);
         assertEquals(Fluids.WATER, fluid.getFluid());
-        assertEquals(FluidType.BUCKET_VOLUME, handler.getAmountAsLong(0));
+        assertEquals(FluidInstance.BUCKET_VOLUME, handler.getAmountAsLong(0));
 
         helper.succeed();
     }
