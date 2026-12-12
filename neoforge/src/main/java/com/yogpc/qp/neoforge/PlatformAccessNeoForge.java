@@ -69,6 +69,7 @@ public final class PlatformAccessNeoForge implements PlatformAccess {
     private final Lazy<PacketHandler> packetHandlerLazy = Lazy.lazy(PacketHandler::new);
     private final Lazy<TransferNeoForge> transferLazy = Lazy.lazy(TransferNeoForge::new);
     private final Lazy<ItemAccessNeoForge> itemAccessLazy = Lazy.lazy(ItemAccessNeoForge::new);
+    private final Lazy<FluidAccessNeoForge> fluidAccessLazy = Lazy.lazy(FluidAccessNeoForge::new);
     private final Lazy<QuarryConfig> configLazy = Lazy.lazy(() -> QuarryPlusNeoForge.config);
     private final Lazy<Mining> miningLazy = Lazy.lazy(MiningNeoForge::new);
 
@@ -391,6 +392,11 @@ public final class PlatformAccessNeoForge implements PlatformAccess {
     @Override
     public ItemAccess itemAccess() {
         return itemAccessLazy.get();
+    }
+
+    @Override
+    public FluidAccess fluidAccess() {
+        return fluidAccessLazy.get();
     }
 
     @Override

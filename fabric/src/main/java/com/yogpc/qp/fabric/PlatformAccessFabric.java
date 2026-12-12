@@ -80,6 +80,7 @@ public final class PlatformAccessFabric implements PlatformAccess, ServerLifecyc
     private final Lazy<PacketHandler> packetHandlerLazy = Lazy.lazy(PacketHandler::new);
     private final Lazy<TransferFabric> transferLazy = Lazy.lazy(TransferFabric::new);
     private final Lazy<ItemAccessFabric> itemAccessLazy = Lazy.lazy(ItemAccessFabric::new);
+    private final Lazy<FluidAccessFabric> fluidAccessLazy = Lazy.lazy(FluidAccessFabric::new);
     private final ConfigHolder configLazy = new ConfigHolder(this::modified);
     private final Lazy<Mining> miningLazy = Lazy.lazy(MiningFabric::new);
 
@@ -426,6 +427,11 @@ public final class PlatformAccessFabric implements PlatformAccess, ServerLifecyc
     @Override
     public ItemAccess itemAccess() {
         return itemAccessLazy.get();
+    }
+
+    @Override
+    public FluidAccess fluidAccess() {
+        return fluidAccessLazy.get();
     }
 
     @Override
