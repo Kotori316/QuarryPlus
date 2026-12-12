@@ -104,7 +104,6 @@ public final class PlatformAccessForge implements PlatformAccess {
         public static final RegistryObject<SolidFuelQuarryBlockForge> BLOCK_SOLID_FUEL_QUARRY = registerBlock(SolidFuelQuarryBlock.NAME, SolidFuelQuarryBlockForge::new);
         public static final RegistryObject<AdvQuarryBlock> BLOCK_ADV_QUARRY = registerBlock(AdvQuarryBlock.NAME, AdvQuarryBlock::new);
         public static final RegistryObject<AdvPumpBlock> BLOCK_ADV_PUMP = registerBlock(AdvPumpBlock.NAME, AdvPumpBlock::new);
-        public static final RegistryObject<GeneratorBlock> BLOCK_GENERATOR = registerBlock(GeneratorBlock.NAME, GeneratorBlock::new);
         public static final RegistryObject<MoverBlock> BLOCK_MOVER = registerBlock(MoverBlock.NAME, MoverBlock::new);
         public static final RegistryObject<PlacerBlock> BLOCK_PLACER = registerBlock(PlacerBlock.NAME, PlacerBlock::new);
         public static final RegistryObject<RemotePlacerBlock> BLOCK_REMOTE_PLACER = registerBlock(RemotePlacerBlock.NAME, RemotePlacerBlock::new);
@@ -123,6 +122,8 @@ public final class PlatformAccessForge implements PlatformAccess {
         public static final RegistryObject<YSetterItemForge> ITEM_Y_SET = registerItem(YSetterItemForge.NAME, YSetterItemForge::new, EnableMap.EnableOrNot.ALWAYS_ON);
         public static final RegistryObject<FrameBlock> BLOCK_FRAME = registerBlock(FrameBlock.NAME, FrameBlock::new);
         public static final RegistryObject<SoftBlock> BLOCK_SOFT = registerBlock(SoftBlock.NAME, SoftBlock::new, b -> b.blockItem);
+        // Creative
+        public static final RegistryObject<GeneratorBlock> BLOCK_GENERATOR = registerBlock(GeneratorBlock.NAME, GeneratorBlock::new);
         public static final RegistryObject<DebugStorageBlock> BLOCK_DEBUG_STORAGE = registerBlock(DebugStorageBlock.NAME, DebugStorageBlock::new);
 
         private static final Map<Class<? extends QpBlock>, Supplier<BlockEntityType<?>>> BLOCK_ENTITY_TYPES = new HashMap<>();
