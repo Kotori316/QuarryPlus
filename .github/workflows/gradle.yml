@@ -24,10 +24,27 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '25.0.5+100000002.0.LTS'
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: gradle-cache
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ github.base_ref || github.ref_name }}-assemble-gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle.kts', '**/*.gradle', 'gradle/**/*', 'gradle.properties') }}
+          restore-keys: |
+            ${{ github.base_ref || github.ref_name }}-assemble-gradle-${{ runner.os }}-
       - uses: gradle/actions/wrapper-validation@9de80aa3c95575db3e2f0b073e31fbed0151b9b6 # v6.5.0
       - run: chmod +x ./gradlew
       - run: ./gradlew assemble --scan
       - run: ./gradlew data checkReleaseVersion --no-parallel
+      - name: Save Gradle cache
+        if: github.event_name != 'pull_request' && steps.gradle-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ github.base_ref || github.ref_name }}-assemble-gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle.kts', '**/*.gradle', 'gradle/**/*', 'gradle.properties') }}
 
   platforms:
     runs-on: ubuntu-latest
@@ -55,14 +72,16 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '25.0.5+100000002.0.LTS'
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      # Use the base branch name so that pull requests can restore the cache saved by pushes to the branch.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: gradle-cache
         with:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ${{ github.ref_name }}-${{ matrix.platform }}-gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle.kts', '**/*.gradle', 'gradle/**/*', 'gradle.properties') }}
+          key: ${{ github.base_ref || github.ref_name }}-${{ matrix.platform }}-gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle.kts', '**/*.gradle', 'gradle/**/*', 'gradle.properties') }}
           restore-keys: |
-            ${{ github.ref_name }}-${{ matrix.platform }}-gradle-${{ runner.os }}-
+            ${{ github.base_ref || github.ref_name }}-${{ matrix.platform }}-gradle-${{ runner.os }}-
       - uses: gradle/actions/setup-gradle@9de80aa3c95575db3e2f0b073e31fbed0151b9b6 # v6.5.0
         with:
           add-job-summary: 'never'
@@ -116,6 +135,15 @@ jobs:
       - name: Check report
         run: |
           ! test -d "${{ matrix.platform }}/game-test/crash-reports"
+      # Save the cache only on push to avoid creating a cache for every pull request.
+      - name: Save Gradle cache
+        if: github.event_name != 'pull_request' && steps.gradle-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ github.base_ref || github.ref_name }}-${{ matrix.platform }}-gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle.kts', '**/*.gradle', 'gradle/**/*', 'gradle.properties') }}
       - name: Upload failed test report
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
