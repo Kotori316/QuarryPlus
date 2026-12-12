@@ -3,12 +3,8 @@ package com.yogpc.qp;
 import com.yogpc.qp.config.QuarryConfig;
 import com.yogpc.qp.config.TestQuarryConfig;
 import com.yogpc.qp.machine.GeneralScreenHandler;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 import java.nio.file.Path;
@@ -90,16 +86,6 @@ public class PlatformAccessDelegate implements PlatformAccess {
     }
 
     @Override
-    public FluidStackLike getFluidInItem(ItemStack stack) {
-        return access.getFluidInItem(stack);
-    }
-
-    @Override
-    public Component getFluidName(FluidStackLike stack) {
-        return access.getFluidName(stack);
-    }
-
-    @Override
     public <T extends AbstractContainerMenu> void openGui(ServerPlayer player, GeneralScreenHandler<T> handler) {
         access.openGui(player, handler);
     }
@@ -155,21 +141,9 @@ public class PlatformAccessDelegate implements PlatformAccess {
             return null;
         }
 
-        @SuppressWarnings("deprecation")
         @Override
         public FluidAccess fluidAccess() {
-            return state -> state.is(FluidTags.WATER);
-        }
-
-        @Override
-        public FluidStackLike getFluidInItem(ItemStack stack) {
             return null;
-        }
-
-        @Override
-        public Component getFluidName(FluidStackLike stack) {
-            var name = BuiltInRegistries.FLUID.getKey(stack.fluid());
-            return Component.literal(name.toString());
         }
 
         @Override

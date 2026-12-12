@@ -190,13 +190,13 @@ public interface PlatformAccess {
 
     interface FluidAccess {
         boolean isWater(FluidState state);
+
+        FluidStackLike getFluidInItem(ItemStack stack);
+
+        Component getFluidName(FluidStackLike stack);
     }
 
     FluidAccess fluidAccess();
-
-    FluidStackLike getFluidInItem(ItemStack stack);
-
-    Component getFluidName(FluidStackLike stack);
 
     <T extends AbstractContainerMenu> void openGui(ServerPlayer player, GeneralScreenHandler<T> handler);
 

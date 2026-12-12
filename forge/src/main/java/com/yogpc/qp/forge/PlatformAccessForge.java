@@ -1,7 +1,10 @@
 package com.yogpc.qp.forge;
 
 import com.mojang.serialization.MapCodec;
-import com.yogpc.qp.*;
+import com.yogpc.qp.InCreativeTabs;
+import com.yogpc.qp.PlatformAccess;
+import com.yogpc.qp.QuarryDataComponents;
+import com.yogpc.qp.QuarryPlus;
 import com.yogpc.qp.config.EnableMap;
 import com.yogpc.qp.config.QuarryConfig;
 import com.yogpc.qp.forge.machine.advpump.AdvPumpEntityForge;
@@ -42,15 +45,15 @@ import com.yogpc.qp.machine.storage.DebugStorageContainer;
 import com.yogpc.qp.machine.storage.DebugStorageEntity;
 import com.yogpc.qp.recipe.FilterModuleExpandRecipe;
 import com.yogpc.qp.recipe.InstallBedrockModuleRecipe;
-import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -58,7 +61,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import net.minecraftforge.common.crafting.ingredients.IIngredientSerializer;
 import net.minecraftforge.common.extensions.IForgeMenuType;
-import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.registries.DeferredRegister;
@@ -406,20 +408,6 @@ public final class PlatformAccessForge implements PlatformAccess {
     @Override
     public FluidAccess fluidAccess() {
         return fluidAccessLazy.get();
-    }
-
-    @Override
-    public FluidStackLike getFluidInItem(ItemStack stack) {
-        if (stack.getItem() instanceof BucketItem bucketItem && !stack.is(Items.BUCKET)) {
-            return new FluidStackLike(bucketItem.getFluid(), FluidStackLikeUnit.ONE_BUCKET, DataComponentPatch.EMPTY);
-        }
-        return FluidStackLike.EMPTY;
-    }
-
-    @Override
-    public Component getFluidName(FluidStackLike stack) {
-        var s = new FluidStack(stack.fluid(), stack.amount().forgeAmount());
-        return s.getDisplayName();
     }
 
     @Override

@@ -83,7 +83,7 @@ public class MachineStorage {
 
     public void addBucketFluid(ItemStack stack) {
         if (stack.isEmpty()) return;
-        var content = PlatformAccess.getAccess().getFluidInItem(stack);
+        var content = PlatformAccess.getAccess().fluidAccess().getFluidInItem(stack);
         if (content.fluid() == Fluids.EMPTY) return;
         var key = new FluidKey(content.fluid(), content.patch());
         fluids.addTo(key, content.amount().commonAmount());

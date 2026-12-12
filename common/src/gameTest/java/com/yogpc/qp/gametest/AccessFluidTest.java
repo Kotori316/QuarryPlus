@@ -32,14 +32,14 @@ public final class AccessFluidTest {
 
     private static void emptyBucket(GameTestHelper helper, Identifier location) {
         var item = BuiltInRegistries.ITEM.getValue(location);
-        var access = PlatformAccess.getAccess();
+        var access = PlatformAccess.getAccess().fluidAccess();
         var fluid = access.getFluidInItem(new ItemStack(item));
         assertEquals(FluidStackLike.EMPTY, fluid);
         helper.succeed();
     }
 
     public static void waterBucket(GameTestHelper helper) {
-        var access = PlatformAccess.getAccess();
+        var access = PlatformAccess.getAccess().fluidAccess();
         var fluid = access.getFluidInItem(new ItemStack(Items.WATER_BUCKET));
         var expected = new FluidStackLike(Fluids.WATER, FluidStackLikeUnit.ONE_BUCKET, DataComponentPatch.EMPTY);
         assertEquals(expected, fluid);
@@ -47,7 +47,7 @@ public final class AccessFluidTest {
     }
 
     public static void lavaBucket(GameTestHelper helper) {
-        var access = PlatformAccess.getAccess();
+        var access = PlatformAccess.getAccess().fluidAccess();
         var fluid = access.getFluidInItem(new ItemStack(Items.LAVA_BUCKET));
         var expected = new FluidStackLike(Fluids.LAVA, FluidStackLikeUnit.ONE_BUCKET, DataComponentPatch.EMPTY);
         assertEquals(expected, fluid);

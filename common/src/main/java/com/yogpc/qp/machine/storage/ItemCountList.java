@@ -13,7 +13,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.item.ItemStack;
 
-import java.util.List;
 import java.util.stream.Stream;
 
 final class ItemCountList extends ObjectSelectionList<ItemCountList.ItemCountRow> {
@@ -86,7 +85,7 @@ final class ItemCountList extends ObjectSelectionList<ItemCountList.ItemCountRow
             var stackLike = new FluidStackLike(fluid.key().fluid(), FluidStackLikeUnit.fromCommon(fluid.count()), fluid.key().patch());
             stack = BuiltInRegistries.ITEM.getValueOrThrow(fluid.key().fluid().getBucket()).getDefaultInstance();
             count = stackLike.amount().forgeAmount(); // Use forgeAmount in text for readability
-            name = PlatformAccess.getAccess().getFluidName(stackLike);
+            name = PlatformAccess.getAccess().fluidAccess().getFluidName(stackLike);
             unit = " mB";
         }
 
