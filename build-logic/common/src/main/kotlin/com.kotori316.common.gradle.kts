@@ -64,6 +64,8 @@ repositories {
         content {
             includeGroup("org.lwjgl")
             includeGroup("com.mojang")
+            includeGroup("at.yawk.lz4")
+            includeGroup("net.java.dev.jna")
         }
     }
     maven {
