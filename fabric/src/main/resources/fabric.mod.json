@@ -23,7 +23,7 @@
       }
     ],
     "client": [
-      "com.yogpc.qp.fabric.QuarryPlusFabricClient"
+      "com.yogpc.qp.fabric.QuarryPlusClientFabric"
     ],
     "modmenu": [
     ],

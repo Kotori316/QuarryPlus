@@ -42,7 +42,7 @@ import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import org.jetbrains.annotations.NotNull;
 
-public final class QuarryPlusFabricClient implements ClientModInitializer {
+public final class QuarryPlusClientFabric implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         QuarryPlus.LOGGER.info("Initialize Client");
