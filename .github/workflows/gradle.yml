@@ -82,6 +82,13 @@ jobs:
           key: ${{ github.base_ref || github.ref_name }}-${{ matrix.platform }}-gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle.kts', '**/*.gradle', 'gradle/**/*', 'gradle.properties') }}
           restore-keys: |
             ${{ github.base_ref || github.ref_name }}-${{ matrix.platform }}-gradle-${{ runner.os }}-
+      # Assets of Minecraft used by Forge's launcher. They depend on the Minecraft version only, so the key doesn't include any hash.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: assets-cache
+        if: matrix.platform == 'forge'
+        with:
+          path: ~/.minecraft/assets
+          key: ${{ github.base_ref || github.ref_name }}-${{ matrix.platform }}-minecraft-assets-${{ runner.os }}
       - uses: gradle/actions/setup-gradle@9de80aa3c95575db3e2f0b073e31fbed0151b9b6 # v6.5.0
         with:
           add-job-summary: 'never'
@@ -144,6 +151,12 @@ jobs:
             ~/.gradle/caches
             ~/.gradle/wrapper
           key: ${{ github.base_ref || github.ref_name }}-${{ matrix.platform }}-gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle.kts', '**/*.gradle', 'gradle/**/*', 'gradle.properties') }}
+      - name: Save Minecraft assets cache
+        if: matrix.platform == 'forge' && github.event_name != 'pull_request' && steps.assets-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.minecraft/assets
+          key: ${{ github.base_ref || github.ref_name }}-${{ matrix.platform }}-minecraft-assets-${{ runner.os }}
       - name: Upload failed test report
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
