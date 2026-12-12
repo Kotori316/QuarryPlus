@@ -8,6 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.item.ItemStack;
@@ -83,7 +84,7 @@ final class ItemCountList extends ObjectSelectionList<ItemCountList.ItemCountRow
 
         ItemCountRow(MachineStorage.FluidKeyCount fluid) {
             var stackLike = new FluidStackLike(fluid.key().fluid(), FluidStackLikeUnit.fromCommon(fluid.count()), fluid.key().patch());
-            stack = fluid.key().fluid().getBucket().getDefaultInstance();
+            stack = BuiltInRegistries.ITEM.getValueOrThrow(fluid.key().fluid().getBucket()).getDefaultInstance();
             count = stackLike.amount().forgeAmount(); // Use forgeAmount in text for readability
             name = PlatformAccess.getAccess().getFluidName(stackLike);
             unit = " mB";
