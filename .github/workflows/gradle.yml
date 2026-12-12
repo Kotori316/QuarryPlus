@@ -44,7 +44,7 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ${{ github.base_ref || github.ref_name }}-assemble-gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle.kts', '**/*.gradle', 'gradle/**/*', 'gradle.properties') }}
+          key: ${{ steps.gradle-cache.outputs.cache-primary-key }}
 
   platforms:
     runs-on: ubuntu-latest
@@ -150,7 +150,7 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ${{ github.base_ref || github.ref_name }}-${{ matrix.platform }}-gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle.kts', '**/*.gradle', 'gradle/**/*', 'gradle.properties') }}
+          key: ${{ steps.gradle-cache.outputs.cache-primary-key }}
       - name: Save Minecraft assets cache
         if: matrix.platform == 'forge' && github.event_name != 'pull_request' && steps.assets-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
