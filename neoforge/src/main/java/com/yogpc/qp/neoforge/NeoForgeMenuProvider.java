@@ -9,7 +9,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import org.jetbrains.annotations.Nullable;
 
-public record NeoForgeMenuProvider<T extends AbstractContainerMenu>(
+record NeoForgeMenuProvider<T extends AbstractContainerMenu>(
     GeneralScreenHandler<T> handler
 ) implements MenuProvider {
     @Override
