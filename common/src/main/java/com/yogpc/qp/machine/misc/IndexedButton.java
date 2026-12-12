@@ -25,16 +25,11 @@ public class IndexedButton extends Button {
         return getIndex();
     }
 
-    @Override
-    public boolean isHoveredOrFocused() {
-        return isHovered();
-    }
-
     /**
      * Same content as {@link net.minecraft.client.gui.components.Button.Plain}
      */
     @Override
-    protected void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractContents(GuiGraphicsExtractor guiGraphics) {
         this.extractDefaultSprite(guiGraphics);
         this.extractDefaultLabel(guiGraphics.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE));
     }

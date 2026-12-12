@@ -6,7 +6,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -33,11 +33,11 @@ public final class FlexibleMarkerScreen extends AbstractContainerScreen<MarkerCo
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractBackground(graphics, mouseX, mouseY, delta);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         int pX = leftPos;
         int pY = topPos;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, LOCATION, pX, pY, 0, 0, imageWidth, imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, LOCATION, pX, pY, 0, 0, imageWidth, imageHeight, 256, 256);
     }
 
     @Override
@@ -68,8 +68,8 @@ public final class FlexibleMarkerScreen extends AbstractContainerScreen<MarkerCo
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
         final var heightOffset = buttonHeight + 12;
 
         for (var movablePosition : movablePositions) {
@@ -96,7 +96,7 @@ public final class FlexibleMarkerScreen extends AbstractContainerScreen<MarkerCo
     }
 
     Button.OnPress onPress(MovablePosition movablePosition, int amount) {
-        return button ->
+        return _ ->
             PlatformAccess.getAccess().packetHandler().sendToServer(new FlexibleMarkerMessage(marker, movablePosition.movable, amount));
     }
 }

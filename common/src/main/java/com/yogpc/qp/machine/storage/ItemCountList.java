@@ -7,8 +7,6 @@ import com.yogpc.qp.machine.MachineStorage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.ObjectSelectionList;
-import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
@@ -56,14 +54,16 @@ final class ItemCountList extends ObjectSelectionList<ItemCountList.ItemCountRow
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractWidgetRenderState(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractWidgetRenderState(guiGraphics);
+        final int mouseX = guiGraphics.mouseX();
+        final int mouseY = guiGraphics.mouseY();
         if (isMouseOver(mouseX, mouseY)) {
             var hovered = getHovered();
             if (hovered != null) {
                 var stack = hovered.stack;
                 var component = stack.getStyledHoverName();
-                guiGraphics.tooltip(minecraft.font, List.of(ClientTooltipComponent.create(component.getVisualOrderText())), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, stack.get(DataComponents.TOOLTIP_STYLE), false);
+                guiGraphics.setTooltipForNextFrame(minecraft.font, component, mouseX, mouseY, stack.get(DataComponents.TOOLTIP_STYLE));
             }
         }
     }
@@ -95,7 +95,7 @@ final class ItemCountList extends ObjectSelectionList<ItemCountList.ItemCountRow
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovering, float partialTick) {
+        public void extractContent(GuiGraphicsExtractor guiGraphics, boolean hovering) {
             guiGraphics.fakeItem(stack, getRowLeft(), getY());
             var text = getNarration();
             final int textWidth = minecraft.font.width(text);

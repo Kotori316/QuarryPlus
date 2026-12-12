@@ -2,7 +2,7 @@ package com.yogpc.qp.machine.module;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -16,10 +16,10 @@ public final class FilterModuleScreen extends AbstractContainerScreen<FilterModu
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
         var vHeight = menu.containerRows * 18 + 17;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, LOCATION, leftPos, topPos, 0, 0, this.imageWidth, vHeight, 256, 256);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, LOCATION, leftPos, topPos + vHeight, 0, 126, this.imageWidth, 96, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, LOCATION, leftPos, topPos, 0, 0, this.imageWidth, vHeight, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, LOCATION, leftPos, topPos + vHeight, 0, 126, this.imageWidth, 96, 256, 256);
     }
 }

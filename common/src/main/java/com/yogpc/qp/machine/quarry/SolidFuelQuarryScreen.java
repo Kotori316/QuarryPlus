@@ -3,7 +3,7 @@ package com.yogpc.qp.machine.quarry;
 import com.yogpc.qp.QuarryPlus;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -17,14 +17,14 @@ public class SolidFuelQuarryScreen extends AbstractContainerScreen<SolidFuelQuar
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractBackground(graphics, mouseX, mouseY, delta);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, LOCATION, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED, LOCATION, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        super.extractLabels(graphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+        super.extractLabels(graphics);
         graphics.text(font, "FuelCount: " + getMenu().fuelCountData.get(), titleLabelX, titleLabelY + 10, ARGB.opaque(0x404040), false);
         // Align to the right edge, so that the position of "FE" doesn't move when the number of digits changes. The position is out of the fuel slot.
         String energy = getMenu().energyData.get() + " FE";

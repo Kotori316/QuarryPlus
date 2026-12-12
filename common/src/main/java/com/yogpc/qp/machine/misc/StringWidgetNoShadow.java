@@ -25,7 +25,7 @@ public final class StringWidgetNoShadow extends AbstractStringWidget {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
         Component component = this.getMessage();
         Font font = this.getFont();
         int k = this.getX();

@@ -6,7 +6,7 @@ import com.yogpc.qp.machine.misc.IndexedButton;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -30,16 +30,16 @@ public final class MoverScreen extends AbstractContainerScreen<MoverContainer> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
         int pX = leftPos;
         int pY = topPos;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, LOCATION, pX, pY, 0, 0, imageWidth, imageHeight, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, LOCATION, pX, pY, 0, 0, imageWidth, imageHeight, 256, 256);
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
     }
 
     @Override
@@ -100,9 +100,9 @@ public final class MoverScreen extends AbstractContainerScreen<MoverContainer> {
         }
 
         @Override
-        public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+        public void extractContents(GuiGraphicsExtractor guiGraphics) {
             var spriteIdentifier = this.sprites.get(state, isHovered());
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, spriteIdentifier, this.getX(), this.getY(), this.width, this.height);
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, spriteIdentifier, this.getX(), this.getY(), this.width, this.height);
         }
     }
 }

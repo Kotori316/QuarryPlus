@@ -5,7 +5,7 @@ import com.yogpc.qp.QuarryPlus;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -21,22 +21,22 @@ public final class RemotePlacerScreen extends AbstractContainerScreen<PlacerCont
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractBackground(graphics, mouseX, mouseY, delta);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, LOCATION, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED, LOCATION, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
         {
             int oneBox = 18;
             int x = getMenu().startX - 1 + (getMenu().tile.getLastPlacedIndex() % 3) * oneBox;
             int y = 16 + (getMenu().tile.getLastPlacedIndex() / 3) * oneBox;
             int pX = leftPos + x;
             int pY = topPos + y;
-            graphics.blit(RenderPipelines.GUI_TEXTURED, LOCATION, pX, pY, 176, 0, oneBox, oneBox, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, LOCATION, pX, pY, 176, 0, oneBox, oneBox, 256, 256);
         }
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
         var targetPos = getMenu().tile.getTargetPos();
         var color = targetPos.equals(getMenu().tile.getBlockPos()) ? 0xFF4040 : 0x404040;
         var x = 99;
@@ -67,7 +67,7 @@ public final class RemotePlacerScreen extends AbstractContainerScreen<PlacerCont
     }
 
     private Button.OnPress onPress(Direction.Axis axis, Direction.AxisDirection axisDirection) {
-        return button -> {
+        return _ -> {
             if (getMenu().tile instanceof RemotePlacerEntity remotePlacer) {
                 BlockPos newPos = remotePlacer.getTargetPos().relative(axis, axisDirection.getStep());
                 remotePlacer.targetPos = newPos;
