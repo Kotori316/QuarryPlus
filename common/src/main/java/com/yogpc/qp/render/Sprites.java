@@ -4,9 +4,9 @@ import com.yogpc.qp.QuarryPlus;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.data.AtlasIds;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
 
@@ -20,18 +20,14 @@ public class Sprites {
     private Sprites() {
     }
 
-    @SuppressWarnings("deprecation")
     public static Identifier atlas() {
-        return TextureAtlas.LOCATION_BLOCKS;
+        return AtlasIds.BLOCKS;
     }
 
     private TextureAtlasSprite getSprite(String name) {
         return spriteMap.computeIfAbsent(name, s -> {
-            AbstractTexture texture = Minecraft.getInstance().getTextureManager().getTexture(atlas());
-            if (texture instanceof TextureAtlas atlas) {
-                return atlas.getSprite(getSpriteLocation(s));
-            }
-            return null;
+            TextureAtlas atlas = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(atlas());
+            return atlas.getSprite(getSpriteLocation(s));
         });
     }
 
