@@ -9,7 +9,7 @@ public final class SlotContainer extends Slot {
     private final boolean canTake;
 
     public SlotContainer(Container container, int slot, int x, int y, boolean canTake) {
-        super(container, slot, x, y);
+        super(container, slot, x, y, Slot.Section.CONTAINER);
         this.canTake = canTake;
     }
 

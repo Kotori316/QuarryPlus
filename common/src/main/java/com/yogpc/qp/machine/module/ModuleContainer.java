@@ -39,11 +39,11 @@ public final class ModuleContainer extends AbstractContainerMenu {
 
         for (int h = 0; h < 3; h++) {
             for (int v = 0; v < 9; v++) {
-                this.addSlot(new Slot(inventory, v + h * 9 + 9, 8 + v * oneBox, 84 + h * oneBox));
+                this.addSlot(new Slot(inventory, v + h * 9 + 9, 8 + v * oneBox, 84 + h * oneBox, Slot.Section.INVENTORY));
             }
         }
         for (int vertical = 0; vertical < 9; vertical++) {
-            this.addSlot(new Slot(inventory, vertical, 8 + vertical * oneBox, 142));
+            this.addSlot(new Slot(inventory, vertical, 8 + vertical * oneBox, 142, Slot.Section.HOTBAR));
         }
 
         if (yAccessor != null) {

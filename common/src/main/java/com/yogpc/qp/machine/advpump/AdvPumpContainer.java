@@ -30,12 +30,12 @@ public class AdvPumpContainer extends AbstractContainerMenu {
 
         for (int k = 0; k < 3; ++k) {
             for (int i1 = 0; i1 < 9; ++i1) {
-                this.addSlot(new Slot(player.getInventory(), i1 + k * 9 + 9, 8 + i1 * 18, this.imageHeight - 82 + k * 18));
+                this.addSlot(new Slot(player.getInventory(), i1 + k * 9 + 9, 8 + i1 * 18, this.imageHeight - 82 + k * 18, Slot.Section.INVENTORY));
             }
         }
 
         for (int l = 0; l < 9; ++l) {
-            this.addSlot(new Slot(player.getInventory(), l, 8 + l * 18, this.imageHeight - 24));
+            this.addSlot(new Slot(player.getInventory(), l, 8 + l * 18, this.imageHeight - 24, Slot.Section.HOTBAR));
         }
         if (!player.level().isClientSide()) {
             PlatformAccess.getAccess().packetHandler().sendToClientPlayer(new ClientSyncMessage(pump), (ServerPlayer) player);

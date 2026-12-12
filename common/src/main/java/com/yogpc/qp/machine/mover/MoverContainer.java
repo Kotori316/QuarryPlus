@@ -28,12 +28,12 @@ public final class MoverContainer extends AbstractContainerMenu {
 
         for (row = 0; row < 3; ++row) {
             for (col = 0; col < 9; ++col) {
-                addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 104 + row * 18));
+                addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 104 + row * 18, Slot.Section.INVENTORY));
             }
         }
 
         for (col = 0; col < 9; ++col) {
-            addSlot(new Slot(inventory, col, 8 + col * 18, 162));
+            addSlot(new Slot(inventory, col, 8 + col * 18, 162, Slot.Section.HOTBAR));
         }
         entity.syncToClient();
     }

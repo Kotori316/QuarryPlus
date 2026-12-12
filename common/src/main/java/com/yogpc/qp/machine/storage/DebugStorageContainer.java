@@ -22,11 +22,11 @@ public final class DebugStorageContainer extends AbstractContainerMenu {
         int oneBox = 18;
         for (int h = 0; h < 3; h++) {
             for (int v = 0; v < 9; v++) {
-                this.addSlot(new Slot(inventory, v + h * 9 + 9, inventoryX + v * oneBox, inventoryY + h * oneBox));
+                this.addSlot(new Slot(inventory, v + h * 9 + 9, inventoryX + v * oneBox, inventoryY + h * oneBox, Slot.Section.INVENTORY));
             }
         }
         for (int vertical = 0; vertical < 9; vertical++) {
-            this.addSlot(new Slot(inventory, vertical, inventoryX + vertical * oneBox, inventoryY + 58));
+            this.addSlot(new Slot(inventory, vertical, inventoryX + vertical * oneBox, inventoryY + 58, Slot.Section.HOTBAR));
         }
         storage.startOpen(inventory.player);
         storage.syncToClient();
