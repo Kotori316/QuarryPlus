@@ -3,11 +3,8 @@ package com.yogpc.qp;
 import com.yogpc.qp.config.QuarryConfig;
 import com.yogpc.qp.config.TestQuarryConfig;
 import com.yogpc.qp.machine.GeneralScreenHandler;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 import java.nio.file.Path;
@@ -84,13 +81,8 @@ public class PlatformAccessDelegate implements PlatformAccess {
     }
 
     @Override
-    public FluidStackLike getFluidInItem(ItemStack stack) {
-        return access.getFluidInItem(stack);
-    }
-
-    @Override
-    public Component getFluidName(FluidStackLike stack) {
-        return access.getFluidName(stack);
+    public FluidAccess fluidAccess() {
+        return access.fluidAccess();
     }
 
     @Override
@@ -150,14 +142,8 @@ public class PlatformAccessDelegate implements PlatformAccess {
         }
 
         @Override
-        public FluidStackLike getFluidInItem(ItemStack stack) {
+        public FluidAccess fluidAccess() {
             return null;
-        }
-
-        @Override
-        public Component getFluidName(FluidStackLike stack) {
-            var name = BuiltInRegistries.FLUID.getKey(stack.fluid());
-            return Component.literal(name.toString());
         }
 
         @Override

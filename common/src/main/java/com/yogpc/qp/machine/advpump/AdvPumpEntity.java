@@ -17,7 +17,6 @@ import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -145,7 +144,7 @@ public abstract class AdvPumpEntity extends PowerEntity implements ClientSync {
     }
 
     BlockState getStateForReplace(FluidState fluidState) {
-        return fluidState.is(FluidTags.WATER)
+        return PlatformAccess.getAccess().fluidAccess().isWater(fluidState)
             ? PlatformAccess.getAccess().registerObjects().softBlock().get().defaultBlockState()
             : Blocks.AIR.defaultBlockState();
     }

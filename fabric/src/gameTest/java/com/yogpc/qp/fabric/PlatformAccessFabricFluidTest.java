@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public final class PlatformAccessFabricFluidTest {
     @GameTest
     void testWater() {
-        var access = new PlatformAccessFabric();
+        var access = new PlatformAccessFabric().fluidAccess();
         var expected = new FluidStackLike(Fluids.WATER, FluidStackLikeUnit.ONE_BUCKET, DataComponentPatch.EMPTY);
         var result = access.getFluidInItem(new ItemStack(Items.WATER_BUCKET));
         assertEquals(expected, result);
@@ -21,7 +21,7 @@ public final class PlatformAccessFabricFluidTest {
 
     @GameTest
     void testLava() {
-        var access = new PlatformAccessFabric();
+        var access = new PlatformAccessFabric().fluidAccess();
         var expected = new FluidStackLike(Fluids.LAVA, FluidStackLikeUnit.ONE_BUCKET, DataComponentPatch.EMPTY);
         var result = access.getFluidInItem(new ItemStack(Items.LAVA_BUCKET));
         assertEquals(expected, result);
@@ -29,7 +29,7 @@ public final class PlatformAccessFabricFluidTest {
 
     @GameTest
     void testEmpty() {
-        var access = new PlatformAccessFabric();
+        var access = new PlatformAccessFabric().fluidAccess();
         var expected = FluidStackLike.EMPTY;
         var result = access.getFluidInItem(new ItemStack(Items.BUCKET));
         assertEquals(expected, result);

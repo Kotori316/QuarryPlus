@@ -1,7 +1,10 @@
 package com.yogpc.qp.fabric;
 
 import com.mojang.serialization.MapCodec;
-import com.yogpc.qp.*;
+import com.yogpc.qp.InCreativeTabs;
+import com.yogpc.qp.PlatformAccess;
+import com.yogpc.qp.QuarryDataComponents;
+import com.yogpc.qp.QuarryPlus;
 import com.yogpc.qp.config.ConfigHolder;
 import com.yogpc.qp.config.EnableMap;
 import com.yogpc.qp.config.QuarryConfig;
@@ -41,17 +44,11 @@ import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
-import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
-import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
-import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
-import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributes;
-import net.fabricmc.fabric.api.transfer.v1.storage.StorageUtil;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -60,7 +57,6 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import org.apache.commons.lang3.tuple.Pair;
@@ -80,6 +76,7 @@ public final class PlatformAccessFabric implements PlatformAccess, ServerLifecyc
     private final Lazy<PacketHandler> packetHandlerLazy = Lazy.lazy(PacketHandler::new);
     private final Lazy<TransferFabric> transferLazy = Lazy.lazy(TransferFabric::new);
     private final Lazy<ItemAccessFabric> itemAccessLazy = Lazy.lazy(ItemAccessFabric::new);
+    private final Lazy<FluidAccessFabric> fluidAccessLazy = Lazy.lazy(FluidAccessFabric::new);
     private final ConfigHolder configLazy = new ConfigHolder(this::modified);
     private final Lazy<Mining> miningLazy = Lazy.lazy(MiningFabric::new);
 
@@ -429,21 +426,8 @@ public final class PlatformAccessFabric implements PlatformAccess, ServerLifecyc
     }
 
     @Override
-    public FluidStackLike getFluidInItem(ItemStack stack) {
-        var storage = FluidStorage.ITEM.find(stack, ContainerItemContext.withConstant(stack));
-        if (storage == null) {
-            return FluidStackLike.EMPTY;
-        }
-        var extracted = StorageUtil.findExtractableContent(storage, null);
-        if (extracted == null) {
-            return FluidStackLike.EMPTY;
-        }
-        return new FluidStackLike(extracted.resource().getFluid(), FluidStackLikeUnit.fromFabric(extracted.amount()), extracted.resource().getComponentsPatch());
-    }
-
-    @Override
-    public Component getFluidName(FluidStackLike stack) {
-        return FluidVariantAttributes.getName(FluidVariant.of(stack.fluid(), stack.patch()));
+    public FluidAccess fluidAccess() {
+        return fluidAccessLazy.get();
     }
 
     @Override

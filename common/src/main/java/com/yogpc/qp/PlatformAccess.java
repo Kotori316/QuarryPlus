@@ -44,6 +44,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.FluidState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -187,9 +188,15 @@ public interface PlatformAccess {
 
     ItemAccess itemAccess();
 
-    FluidStackLike getFluidInItem(ItemStack stack);
+    interface FluidAccess {
+        boolean isWater(FluidState state);
 
-    Component getFluidName(FluidStackLike stack);
+        FluidStackLike getFluidInItem(ItemStack stack);
+
+        Component getFluidName(FluidStackLike stack);
+    }
+
+    FluidAccess fluidAccess();
 
     <T extends AbstractContainerMenu> void openGui(ServerPlayer player, GeneralScreenHandler<T> handler);
 
