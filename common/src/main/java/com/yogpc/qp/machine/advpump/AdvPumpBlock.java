@@ -3,13 +3,16 @@ package com.yogpc.qp.machine.advpump;
 import com.yogpc.qp.PlatformAccess;
 import com.yogpc.qp.machine.*;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
@@ -22,6 +25,8 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.stream.Stream;
 
 import static com.yogpc.qp.machine.QpBlockProperty.WORKING;
 
@@ -42,6 +47,22 @@ public class AdvPumpBlock extends QpEntityBlock {
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
         builder.add(WORKING);
+    }
+
+    @Override
+    public Stream<ItemStack> creativeTabItem(CreativeModeTab.ItemDisplayParameters parameters) {
+        var stack = new ItemStack(this);
+        // Enchanted
+        var enchanted = stack.copy();
+        var lookup = parameters.holders().lookupOrThrow(Registries.ENCHANTMENT);
+        var silkTouch = lookup.getOrThrow(Enchantments.SILK_TOUCH);
+        var unbreaking = lookup.getOrThrow(Enchantments.UNBREAKING);
+        var efficiency = lookup.getOrThrow(Enchantments.EFFICIENCY);
+        enchanted.enchant(silkTouch, silkTouch.value().getMaxLevel());
+        enchanted.enchant(unbreaking, unbreaking.value().getMaxLevel());
+        enchanted.enchant(efficiency, efficiency.value().getMaxLevel());
+
+        return Stream.of(stack, enchanted);
     }
 
     @Nullable
