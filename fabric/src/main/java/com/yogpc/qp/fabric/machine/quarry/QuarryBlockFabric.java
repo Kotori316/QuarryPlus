@@ -1,14 +1,11 @@
 package com.yogpc.qp.fabric.machine.quarry;
 
 import com.yogpc.qp.PlatformAccess;
-import com.yogpc.qp.fabric.ExtendedGeneralScreenHandler;
 import com.yogpc.qp.machine.GeneralScreenHandler;
 import com.yogpc.qp.machine.quarry.QuarryBlock;
-import com.yogpc.qp.machine.quarry.QuarryEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -27,8 +24,8 @@ public final class QuarryBlockFabric extends QuarryBlock {
     }
 
     @Override
-    protected void openGui(ServerPlayer player, Level level, BlockPos pos, QuarryEntity quarry) {
-        player.openMenu(new ExtendedGeneralScreenHandler<>(new GeneralScreenHandler<>(quarry, QuarryMenuFabric::new)));
+    protected GeneralScreenHandler.ContainerFactory<?> menuFactory() {
+        return QuarryMenuFabric::new;
     }
 
     @Override

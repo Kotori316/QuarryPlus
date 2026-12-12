@@ -10,7 +10,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import org.jetbrains.annotations.Nullable;
 
-public record ExtendedGeneralScreenHandler<T extends AbstractContainerMenu>(
+record ExtendedGeneralScreenHandler<T extends AbstractContainerMenu>(
     GeneralScreenHandler<T> handler
 ) implements ExtendedMenuProvider<BlockPos> {
     @Override
