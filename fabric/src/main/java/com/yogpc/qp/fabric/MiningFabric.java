@@ -35,7 +35,7 @@ final class MiningFabric implements PlatformAccess.Mining {
 
     @Override
     public BlockBreakEventResult afterBreak(QpEntity miningEntity, Level level, ServerPlayer fakePlayer, BlockState state, BlockPos target, @Nullable BlockEntity blockEntity, List<ItemStack> drops, ItemStack pickaxe, BlockState newState) {
-        state.spawnAfterBreak((ServerLevel) level, target, pickaxe, true);
+        state.spawnAfterBreak((ServerLevel) level, target, pickaxe, true, fakePlayer);
         int updateFlag = switch (miningEntity) {
             case AdvQuarryEntity ignore -> Block.UPDATE_CLIENTS;
             case null, default -> Block.UPDATE_ALL;
