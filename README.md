@@ -1,4 +1,4 @@
-# QuarryPlus for 26.3.x
+# QuarryPlus for 26.4.x
 
 This program is licensed under GNU LESSER GENERAL PUBLIC LICENSE.
 
