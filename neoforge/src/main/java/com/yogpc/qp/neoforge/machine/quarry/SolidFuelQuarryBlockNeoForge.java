@@ -1,5 +1,6 @@
 package com.yogpc.qp.neoforge.machine.quarry;
 
+import com.yogpc.qp.PlatformAccess;
 import com.yogpc.qp.machine.GeneralScreenHandler;
 import com.yogpc.qp.machine.quarry.QuarryEntity;
 import com.yogpc.qp.machine.quarry.SolidFuelQuarryBlock;
@@ -15,6 +16,6 @@ public final class SolidFuelQuarryBlockNeoForge extends SolidFuelQuarryBlock {
 
     @Override
     protected void openGui(ServerPlayer player, Level level, BlockPos pos, QuarryEntity quarry) {
-        player.openMenu(new GeneralScreenHandler<>(quarry, SolidFuelQuarryMenu::new), pos);
+        PlatformAccess.getAccess().openGui(player, new GeneralScreenHandler<>(quarry, SolidFuelQuarryMenu::new));
     }
 }

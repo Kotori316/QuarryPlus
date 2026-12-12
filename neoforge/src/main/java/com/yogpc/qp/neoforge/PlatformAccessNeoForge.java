@@ -409,7 +409,7 @@ public final class PlatformAccessNeoForge implements PlatformAccess {
 
     @Override
     public <T extends AbstractContainerMenu> void openGui(ServerPlayer player, GeneralScreenHandler<T> handler) {
-        player.openMenu(handler, handler.pos());
+        player.openMenu(new NeoForgeMenuProvider<>(handler));
     }
 
     @Override
