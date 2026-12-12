@@ -23,7 +23,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -51,7 +51,7 @@ public abstract class QuarryBlock extends QpEntityBlock {
             .mapColor(MapColor.METAL)
             .pushReaction(PushReaction.IMMOVEABLE)
             .strength(1.5f, 10f)
-            .sound(SoundType.STONE), name, itemGenerator);
+            .sound(BlockSoundSets.STONE), name, itemGenerator);
         registerDefaultState(getStateDefinition().any()
             .setValue(QpBlockProperty.WORKING, false)
             .setValue(BlockStateProperties.FACING, Direction.NORTH));

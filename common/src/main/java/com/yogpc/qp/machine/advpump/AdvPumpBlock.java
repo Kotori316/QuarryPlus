@@ -12,7 +12,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -33,7 +33,7 @@ public class AdvPumpBlock extends QpEntityBlock {
             .mapColor(MapColor.METAL)
             .pushReaction(PushReaction.IMMOVEABLE)
             .strength(1.5f, 10f)
-            .sound(SoundType.STONE), NAME, AdvPumpItem::new);
+            .sound(BlockSoundSets.STONE), NAME, AdvPumpItem::new);
         registerDefaultState(getStateDefinition().any()
             .setValue(WORKING, false));
     }

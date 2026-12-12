@@ -15,7 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -42,7 +42,7 @@ public class GeneratorBlock extends QpEntityBlock {
             .mapColor(MapColor.METAL)
             .pushReaction(PushReaction.IMMOVEABLE)
             .strength(1f, 1f)
-            .sound(SoundType.STONE), NAME, block -> new QpBlockItem(block, new Item.Properties().fireResistant()));
+            .sound(BlockSoundSets.STONE), NAME, block -> new QpBlockItem(block, new Item.Properties().fireResistant()));
         registerDefaultState(getStateDefinition().any()
             .setValue(BlockStateProperties.LEVEL, LEVEL_MAX));
     }
