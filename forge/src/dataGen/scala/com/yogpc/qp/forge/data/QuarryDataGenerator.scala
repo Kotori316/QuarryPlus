@@ -13,6 +13,7 @@ object QuarryDataGenerator {
   @static
   @SubscribeEvent
   def onEvent(event: GatherDataEvent): Unit = {
+    QuarryPlus.LOGGER.info("Start Forge registry entry data generation")
     val builder = RegistryDataBuilder.of().modid(QuarryPlus.modID)
     builder.reloadable(new RegistrySetBuilder().add(new RecipeForge()))
     event.getGenerator.addProvider(event.includeServer(), builder.reloadableGenerator(event.getGenerator.getPackOutput))
