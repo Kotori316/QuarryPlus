@@ -18,6 +18,8 @@ import net.minecraft.world.level.material.Fluids;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public final class AccessFluidTest {
     public static Stream<TestFunction> empty(String batchName, String structureName) {
@@ -52,6 +54,19 @@ public final class AccessFluidTest {
         var fluid = access.getFluidInItem(new ItemStack(Items.LAVA_BUCKET));
         var expected = new FluidStackLike(Fluids.LAVA, FluidStackLikeUnit.ONE_BUCKET, DataComponentPatch.EMPTY);
         assertEquals(expected, fluid);
+        helper.succeed();
+    }
+
+    public static void isWaterTrue(GameTestHelper helper) {
+        var access = PlatformAccess.getAccess().fluidAccess();
+        assertTrue(access.isWater(Fluids.WATER.defaultFluidState()));
+        helper.succeed();
+    }
+
+    public static void isWaterFalse(GameTestHelper helper) {
+        var access = PlatformAccess.getAccess().fluidAccess();
+        assertFalse(access.isWater(Fluids.LAVA.defaultFluidState()));
+        assertFalse(access.isWater(Fluids.EMPTY.defaultFluidState()));
         helper.succeed();
     }
 }
