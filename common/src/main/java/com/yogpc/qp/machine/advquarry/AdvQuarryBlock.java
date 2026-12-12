@@ -1,5 +1,6 @@
 package com.yogpc.qp.machine.advquarry;
 
+import com.yogpc.qp.InCreativeTabs;
 import com.yogpc.qp.PlatformAccess;
 import com.yogpc.qp.QuarryLogger;
 import com.yogpc.qp.QuarryPlus;
@@ -16,6 +17,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.ChunkPos;
@@ -158,6 +160,11 @@ public class AdvQuarryBlock extends QpEntityBlock {
         if (level.getBlockEntity(pos) instanceof AdvQuarryEntity) {
             level.updateNeighbourForOutputSignal(pos, state.getBlock());
         }
+    }
+
+    @Override
+    public Stream<ItemStack> creativeTabItem(CreativeModeTab.ItemDisplayParameters parameters) {
+        return InCreativeTabs.enchantedCreativeTabItems(this, parameters.holders());
     }
 
     @NotNull

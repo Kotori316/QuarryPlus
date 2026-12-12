@@ -1,5 +1,6 @@
 package com.yogpc.qp.machine.quarry;
 
+import com.yogpc.qp.InCreativeTabs;
 import com.yogpc.qp.PlatformAccess;
 import com.yogpc.qp.QuarryLogger;
 import com.yogpc.qp.QuarryPlus;
@@ -9,7 +10,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -21,7 +21,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -175,38 +174,7 @@ public abstract class QuarryBlock extends QpEntityBlock {
 
     @Override
     public Stream<ItemStack> creativeTabItem(CreativeModeTab.ItemDisplayParameters parameters) {
-        Stream.Builder<ItemStack> builder = Stream.builder();
-        var stack = new ItemStack(this);
-        builder.add(stack);
-
-        var lookup = parameters.holders().lookupOrThrow(Registries.ENCHANTMENT);
-        var efficiency = lookup.getOrThrow(Enchantments.EFFICIENCY);
-        var unbreaking = lookup.getOrThrow(Enchantments.UNBREAKING);
-        var fortune = lookup.getOrThrow(Enchantments.FORTUNE);
-        var silkTouch = lookup.getOrThrow(Enchantments.SILK_TOUCH);
-        {
-            // Efficiency
-            var e = stack.copy();
-            e.enchant(efficiency, 5);
-            builder.add(e);
-        }
-        {
-            // E, U, F
-            var e = stack.copy();
-            e.enchant(efficiency, 5);
-            e.enchant(unbreaking, 3);
-            e.enchant(fortune, 3);
-            builder.add(e);
-        }
-        {
-            // E, U, S
-            var e = stack.copy();
-            e.enchant(efficiency, 5);
-            e.enchant(unbreaking, 3);
-            e.enchant(silkTouch, 1);
-            builder.add(e);
-        }
-        return builder.build();
+        return InCreativeTabs.enchantedCreativeTabItems(this, parameters.holders());
     }
 
     @Override
