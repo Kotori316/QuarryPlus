@@ -1,5 +1,6 @@
 package com.yogpc.qp.machine.quarry;
 
+import com.yogpc.qp.PlatformAccess;
 import com.yogpc.qp.QuarryLogger;
 import com.yogpc.qp.QuarryPlus;
 import com.yogpc.qp.machine.*;
@@ -23,10 +24,10 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -92,7 +93,7 @@ public abstract class QuarryBlock extends QpEntityBlock {
         if (entity != null) {
             if (!level.isClientSide()) {
                 if (entity.enabled) {
-                    openGui((ServerPlayer) player, level, pos, entity);
+                    PlatformAccess.getAccess().openGui((ServerPlayer) player, new GeneralScreenHandler<>(entity, menuFactory()));
                 } else {
                     player.sendOverlayMessage(Component.translatable("quarryplus.chat.disable_message", getName()));
                 }
@@ -102,7 +103,7 @@ public abstract class QuarryBlock extends QpEntityBlock {
         return super.useWithoutItem(state, level, pos, player, hitResult);
     }
 
-    protected abstract void openGui(ServerPlayer player, Level level, BlockPos pos, QuarryEntity quarry);
+    protected abstract GeneralScreenHandler.ContainerFactory<?> menuFactory();
 
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
