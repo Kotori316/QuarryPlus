@@ -44,6 +44,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.FluidState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -186,6 +187,12 @@ public interface PlatformAccess {
     }
 
     ItemAccess itemAccess();
+
+    interface FluidAccess {
+        boolean isWater(FluidState state);
+    }
+
+    FluidAccess fluidAccess();
 
     FluidStackLike getFluidInItem(ItemStack stack);
 
