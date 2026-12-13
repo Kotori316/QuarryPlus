@@ -6,7 +6,8 @@
   "license": "All rights reserved",
   "entrypoints": {
     "fabric-client-gametest": [
-      "com.yogpc.qp.fabric.client.test.LoadClientTest"
+      "com.yogpc.qp.fabric.client.test.LoadClientTest",
+      "com.yogpc.qp.fabric.client.test.PlaceQuarryClientTest"
     ]
   }
 }
