@@ -141,6 +141,7 @@ public final class MachineStorageNeoForge extends MachineStorage {
             var fluidStack = resource.toStack(amount);
             var key = new FluidKey(fluidStack.getFluid(), fluidStack.getComponentsPatch());
             storage().fluids.addTo(key, TransferNeoForge.toCommonAmount(amount));
+            storage().notifyUpdate(); // Same as addItem for items, to update the GUI
             return amount;
         }
 
