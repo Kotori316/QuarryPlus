@@ -156,6 +156,12 @@ public final class MachineStorageFabric extends MachineStorage {
             storage().fluids.clear();
             storage().fluids.putAll(snapshot);
         }
+
+        @Override
+        protected void onFinalCommit() {
+            super.onFinalCommit();
+            storage().notifyUpdate();
+        }
     }
 
     /**
