@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.Window;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.Button;
 
 import java.util.Comparator;
 import java.util.concurrent.atomic.AtomicReference;
@@ -37,6 +38,26 @@ final class GuiClientTestHelper {
     static void clickWidget(ClientGameTestContext context, Predicate<AbstractWidget> predicate, int index, double yFraction) {
         moveCursorToWidget(context, predicate, index, yFraction);
         context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+    }
+
+    /// Close the screen by ESC and wait until the world is shown.
+    static void closeGui(ClientGameTestContext context) {
+        context.getInput().pressKey(InputConstants.KEY_ESCAPE);
+        context.waitFor(client -> client.gui.screen() == null, 40);
+        context.waitTicks(GuiBlockClientTest.WAIT_TICKS);
+        GuiBlockClientTest.clearToasts(context);
+    }
+
+    /// Open the screen of the block under the crosshair by a right-click.
+    static void reopenGui(ClientGameTestContext context) {
+        context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_RIGHT);
+        context.waitFor(client -> client.gui.screen() != null, 40);
+        context.waitTicks(GuiBlockClientTest.WAIT_TICKS);
+        GuiBlockClientTest.clearToasts(context);
+    }
+
+    static Predicate<AbstractWidget> isButton(String text) {
+        return w -> w instanceof Button b && b.getMessage().getString().equals(text);
     }
 
     /// Cursor position is in the window coordinate, not in the gui scaled one.
