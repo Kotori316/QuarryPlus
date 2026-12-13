@@ -33,6 +33,8 @@ public final class MoverGuiClientTest implements GuiBlockClientTest {
     private static final int RIGHT_SLOT = 1;
     private static final int RIGHT_SLOT_X = 8 + 144;
     private static final int RIGHT_SLOT_Y = 40;
+    /// Top edge of the enchantment button, which is not overlapped with the slots.
+    private static final double BUTTON_TOP = 0.03;
 
     @Override
     public String blockName() {
@@ -71,19 +73,28 @@ public final class MoverGuiClientTest implements GuiBlockClientTest {
         context.takeScreenshot("quarryplus_mover_3_next_2");
 
         // Press the enchantment button to move it. The shown enchantment is unbreaking.
-        // Click the top edge because the center is covered by the slot group.
-        clickWidget(context, w -> w.getClass().getSimpleName().equals("IndexedButton"), 0, 0.03);
+        // The first time, press the top edge of the button. (It's outside the slots.)
+        clickWidget(context, isEnchantmentButton(), 0, BUTTON_TOP);
         context.waitTicks(WAIT_TICKS);
-        assertMoved(singleplayer);
+        assertMoved(singleplayer, 2, 1);
 
         // Show the tooltip of the quarry in the right slot.
         moveCursorToSlot(context, RIGHT_SLOT_X, RIGHT_SLOT_Y);
         context.waitTicks(WAIT_TICKS);
         context.takeScreenshot("quarryplus_mover_4_tooltip");
+
+        // The second time, press the center of the button. The slots must not cover the button.
+        clickWidget(context, isEnchantmentButton(), 0, 0.5);
+        context.waitTicks(WAIT_TICKS);
+        assertMoved(singleplayer, 1, 2);
+
+        moveCursorToSlot(context, RIGHT_SLOT_X, RIGHT_SLOT_Y);
+        context.waitTicks(WAIT_TICKS);
+        context.takeScreenshot("quarryplus_mover_5_tooltip_after_center_click");
     }
 
     /// Check on the server that unbreaking moved from the pickaxe to the quarry.
-    private static void assertMoved(TestSingleplayerContext singleplayer) {
+    private static void assertMoved(TestSingleplayerContext singleplayer, int pickaxeUnbreaking, int quarryUnbreaking) {
         singleplayer.getServer().runOnServer(server -> {
             var menu = server.getPlayerList().getPlayers().getFirst().containerMenu;
             var left = EnchantmentHelper.getEnchantmentsForCrafting(menu.getSlot(LEFT_SLOT).getItem());
@@ -93,21 +104,24 @@ public final class MoverGuiClientTest implements GuiBlockClientTest {
             var unbreaking = levels.getOrThrow(Enchantments.UNBREAKING);
             var fortune = levels.getOrThrow(Enchantments.FORTUNE);
             var efficiency = levels.getOrThrow(Enchantments.EFFICIENCY);
-            assertEquals(2, left.getLevel(unbreaking), "Unbreaking of the pickaxe");
+            assertEquals(pickaxeUnbreaking, left.getLevel(unbreaking), "Unbreaking of the pickaxe");
             assertEquals(3, left.getLevel(fortune), "Fortune of the pickaxe");
             assertEquals(5, left.getLevel(efficiency), "Efficiency of the pickaxe");
-            assertEquals(1, right.getLevel(unbreaking), "Unbreaking of the quarry");
+            assertEquals(quarryUnbreaking, right.getLevel(unbreaking), "Unbreaking of the quarry");
             assertEquals(1, right.size(), "Enchantments of the quarry: " + right);
         });
+    }
+
+    private static Predicate<AbstractWidget> isEnchantmentButton() {
+        return w -> w.getClass().getSimpleName().equals("IndexedButton");
     }
 
     private static Predicate<AbstractWidget> isArrow() {
         return w -> w.getClass().getSimpleName().equals("ArrowButton");
     }
 
-    /// Click the widget horizontally at the center and vertically at `yFraction` of the height.
-    /// The center of the enchantment button is covered by the bounds of the slot group (the slots in the both sides),
-    /// which swallows the click. So the top edge of the button is clicked. The widgets matching the predicate are sorted by x and the `index`-th one is used.
+    /// Click the widget horizontally at the center and vertically at `yFraction` of the height (0.5 is the center).
+    /// The widgets matching the predicate are sorted by x and the `index`-th one is used.
     private static void clickWidget(ClientGameTestContext context, Predicate<AbstractWidget> predicate, int index, double yFraction) {
         var position = new AtomicReference<double[]>();
         context.runOnClient(client -> {
