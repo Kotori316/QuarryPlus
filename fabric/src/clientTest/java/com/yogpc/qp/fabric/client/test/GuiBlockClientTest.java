@@ -2,6 +2,7 @@ package com.yogpc.qp.fabric.client.test;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.yogpc.qp.machine.QpBlock;
+import com.yogpc.qp.packet.ClientSync;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
@@ -22,7 +23,7 @@ import java.util.function.Supplier;
 public interface GuiBlockClientTest extends FabricClientGameTest {
     Logger LOGGER = LoggerFactory.getLogger(GuiBlockClientTest.class);
     int DISTANCE = 3;
-    int WAIT_TICKS = 5;
+    int WAIT_TICKS = 20;
     /// Pitch to look at the block placed 3 blocks ahead at ground level.
     float LOOK_DOWN_PITCH = 20f;
 
@@ -54,6 +55,18 @@ public interface GuiBlockClientTest extends FabricClientGameTest {
                 LOGGER.info("Placed {} at {}", blockName(), pos.toShortString());
             });
             context.waitTicks(WAIT_TICKS); // wait until the block entity is created in the client
+            // The sync packet sent in the same tick as the placement may arrive before the client creates the block entity.
+            // Send it again now that the block entity exists in the client, otherwise block entity renderers show nothing.
+            singleplayer.getServer().runOnServer(server -> {
+                var level = server.getLevel(Level.OVERWORLD);
+                var player = server.getPlayerList().getPlayers().getFirst();
+                BlockPos pos = player.blockPosition().relative(player.getDirection(), DISTANCE);
+                if (level.getBlockEntity(pos) instanceof ClientSync sync) {
+                    sync.syncToClient();
+                }
+            });
+            context.waitTicks(WAIT_TICKS);
+            singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("quarryplus_block_" + blockName()); // The block before opening the GUI
             context.runOnClient(client -> LOGGER.info("Hit result for {}: {}", blockName(), client.hitResult));
 
