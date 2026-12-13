@@ -1,6 +1,5 @@
 package com.yogpc.qp.fabric.client.test;
 
-import com.mojang.blaze3d.platform.InputConstants;
 import com.yogpc.qp.PlatformAccess;
 import com.yogpc.qp.machine.QpBlock;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -12,8 +11,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 
-import java.util.Comparator;
-import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
@@ -65,16 +62,16 @@ public final class MoverGuiClientTest implements GuiBlockClientTest {
         context.takeScreenshot("quarryplus_mover_1_items_set");
 
         // Press the right arrow twice: efficiency -> fortune -> unbreaking
-        clickWidget(context, isArrow(), 1, 0.5);
+        GuiClientTestHelper.clickWidget(context, isArrow(), 1, 0.5);
         context.waitTicks(WAIT_TICKS);
         context.takeScreenshot("quarryplus_mover_2_next_1");
-        clickWidget(context, isArrow(), 1, 0.5);
+        GuiClientTestHelper.clickWidget(context, isArrow(), 1, 0.5);
         context.waitTicks(WAIT_TICKS);
         context.takeScreenshot("quarryplus_mover_3_next_2");
 
         // Press the enchantment button to move it. The shown enchantment is unbreaking.
         // The first time, press the top edge of the button. (It's outside the slots.)
-        clickWidget(context, isEnchantmentButton(), 0, BUTTON_TOP);
+        GuiClientTestHelper.clickWidget(context, isEnchantmentButton(), 0, BUTTON_TOP);
         context.waitTicks(WAIT_TICKS);
         assertMoved(singleplayer, 2, 1);
 
@@ -84,7 +81,7 @@ public final class MoverGuiClientTest implements GuiBlockClientTest {
         context.takeScreenshot("quarryplus_mover_4_tooltip");
 
         // The second time, press the center of the button. The slots must not cover the button.
-        clickWidget(context, isEnchantmentButton(), 0, 0.5);
+        GuiClientTestHelper.clickWidget(context, isEnchantmentButton(), 0, 0.5);
         context.waitTicks(WAIT_TICKS);
         assertMoved(singleplayer, 1, 2);
 
@@ -120,26 +117,6 @@ public final class MoverGuiClientTest implements GuiBlockClientTest {
         return w -> w.getClass().getSimpleName().equals("ArrowButton");
     }
 
-    /// Click the widget horizontally at the center and vertically at `yFraction` of the height (0.5 is the center).
-    /// The widgets matching the predicate are sorted by x and the `index`-th one is used.
-    private static void clickWidget(ClientGameTestContext context, Predicate<AbstractWidget> predicate, int index, double yFraction) {
-        var position = new AtomicReference<double[]>();
-        context.runOnClient(client -> {
-            var screen = client.gui.screen();
-            List<AbstractWidget> widgets = screen.children().stream()
-                .filter(AbstractWidget.class::isInstance).map(AbstractWidget.class::cast)
-                .filter(predicate)
-                .sorted(Comparator.comparingInt(AbstractWidget::getX))
-                .toList();
-            var widget = widgets.get(index);
-            LOGGER.info("Click {} at gui({}, {}) active={}", widget.getClass().getSimpleName(), widget.getX(), widget.getY(), widget.active);
-            position.set(toWindowPosition(client.getWindow(), widget.getX() + widget.getWidth() / 2.0, widget.getY() + widget.getHeight() * yFraction));
-        });
-        context.getInput().setCursorPos(position.get()[0], position.get()[1]);
-        context.waitTick();
-        context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
-    }
-
     /// Move the cursor to the slot. Slot position is relative to the left top of the screen.
     private static void moveCursorToSlot(ClientGameTestContext context, int slotX, int slotY) {
         var position = new AtomicReference<double[]>();
@@ -148,16 +125,8 @@ public final class MoverGuiClientTest implements GuiBlockClientTest {
             // Same as AbstractContainerScreen#init
             int leftPos = (window.getGuiScaledWidth() - IMAGE_WIDTH) / 2;
             int topPos = (window.getGuiScaledHeight() - IMAGE_HEIGHT) / 2;
-            position.set(toWindowPosition(window, leftPos + slotX + 8, topPos + slotY + 8));
+            position.set(GuiClientTestHelper.toWindowPosition(window, leftPos + slotX + 8, topPos + slotY + 8));
         });
         context.getInput().setCursorPos(position.get()[0], position.get()[1]);
-    }
-
-    /// Cursor position is in the window coordinate, not in the gui scaled one.
-    private static double[] toWindowPosition(com.mojang.blaze3d.platform.Window window, double guiX, double guiY) {
-        return new double[]{
-            guiX * window.getScreenWidth() / window.getGuiScaledWidth(),
-            guiY * window.getScreenHeight() / window.getGuiScaledHeight()
-        };
     }
 }
