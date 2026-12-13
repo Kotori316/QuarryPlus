@@ -45,6 +45,9 @@ jobs:
       - run: |
           echo "path=$(find /usr/lib -name 'libopenal.so.1' | head -1)" >> "$GITHUB_OUTPUT"
         id: openal
+      - name: Compile client test
+        timeout-minutes: 10
+        run: ./gradlew :fabric:clientTestClasses --no-daemon
       - name: Run client test
         timeout-minutes: 15
         run: |
