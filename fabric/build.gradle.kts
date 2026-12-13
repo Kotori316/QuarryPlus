@@ -95,6 +95,8 @@ dependencies {
     include(libs.config.toml)
 
     "clientTestImplementation"(project.sourceSets.main.get().output)
+    "clientTestImplementation"(platform(libs.junit))
+    "clientTestImplementation"(libs.jupiter.core)
 
     testImplementation(libs.fabric.junit)
     testImplementation(platform(libs.junit))
