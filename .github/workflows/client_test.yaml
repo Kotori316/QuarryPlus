@@ -24,6 +24,7 @@ jobs:
       DISABLE_FABRIC: false
       DISABLE_NEOFORGE: true
     steps:
+      - run: cat /etc/apt/apt-mirrors.txt || true
       # The runner has no GPU. mesa-vulkan-drivers provides the software Vulkan driver (lavapipe) and xvfb provides the display.
       - name: Install dependencies
         run: sudo apt-get update && sudo apt-get install -y xvfb libopenal1 mesa-vulkan-drivers libatomic1
