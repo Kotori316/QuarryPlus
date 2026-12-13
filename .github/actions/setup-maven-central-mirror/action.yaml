@@ -1,0 +1,28 @@
+name: Set up Maven Central mirror
+description: Install a Gradle init script that resolves Maven Central through Google's mirror (to avoid 429 errors)
+runs:
+  using: composite
+  steps:
+    - name: Find Gradle init directory
+      id: init-dir
+      shell: bash
+      run: echo "path=${GRADLE_USER_HOME:-$HOME/.gradle}/init.d" >> "$GITHUB_OUTPUT"
+    - name: Create Gradle init directory
+      shell: bash
+      run: mkdir -p "$INIT_DIR"
+      env:
+        INIT_DIR: ${{ steps.init-dir.outputs.path }}
+    - name: Check GITHUB_ACTION_PATH
+      shell: bash
+      run: echo "GITHUB_ACTION_PATH -> $GITHUB_ACTION_PATH"
+    - name: Copy init script
+      shell: bash
+      # Use the env var, not the `github.action_path` expression: in container jobs the expression resolves to the host path (/home/runner/work/...), which doesn't exist inside the container (/__w/...).
+      run: cp "$GITHUB_ACTION_PATH/maven-central-mirror.init.gradle.kts" "$INIT_DIR/"
+      env:
+        INIT_DIR: ${{ steps.init-dir.outputs.path }}
+    - name: Show installed init scripts
+      shell: bash
+      run: ls -l "$INIT_DIR"
+      env:
+        INIT_DIR: ${{ steps.init-dir.outputs.path }}
