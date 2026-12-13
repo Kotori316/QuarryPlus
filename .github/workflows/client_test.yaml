@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   fabric-client-test:
-    runs-on: ubuntu-26.04-arm
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     # The runner has no GPU. The container provides JDK and the software Vulkan driver (lavapipe).
     container:
