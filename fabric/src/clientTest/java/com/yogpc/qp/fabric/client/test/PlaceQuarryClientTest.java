@@ -1,16 +1,15 @@
 package com.yogpc.qp.fabric.client.test;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.yogpc.qp.PlatformAccess;
+import com.yogpc.qp.machine.quarry.QuarryEntity;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
-import com.yogpc.qp.machine.quarry.QuarryEntity;
-import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import com.mojang.blaze3d.platform.InputConstants;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -71,12 +70,8 @@ public final class PlaceQuarryClientTest implements FabricClientGameTest {
             context.takeScreenshot("quarryplus_place_quarry");
 
             // Look at the quarry and right-click to open the GUI.
-            context.runOnClient(client -> {
-                client.player.setXRot(LOOK_DOWN_PITCH);
-                LOGGER.info("Player rotation: pitch={}, yaw={}", client.player.getXRot(), client.player.getYRot());
-            });
+            context.runOnClient(client -> client.player.setXRot(LOOK_DOWN_PITCH));
             context.waitTick();
-            context.runOnClient(client -> LOGGER.info("Hit result before click: {}", client.hitResult));
             context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_RIGHT);
             context.waitFor(client -> client.gui.screen() != null, 40);
             context.runOnClient(client -> LOGGER.info("Opened screen: {}", client.gui.screen()));
