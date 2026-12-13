@@ -158,6 +158,19 @@ export function readBuildInfo(env, now = new Date()) {
 }
 
 /**
+ * Build the static gallery cards (one native button per image, in list order).
+ * @param {string[]} images file names only
+ * @returns {string}
+ */
+export function buildCardsHtml(images) {
+    return images.map((name) => {
+        const label = escapeHtml(name);
+        const src = escapeHtml("./screenshots/" + encodeURIComponent(name));
+        return `<button type="button" class="card" data-name="${label}"><span class="thumb-wrap"><img loading="lazy" alt="${label}" src="${src}"></span><span class="card-name">${label}</span></button>`;
+    }).join("");
+}
+
+/**
  * Build the report HTML document (structure + data only).
  * @param {string[]} images file names only
  * @param {{generatedAt?: string, trigger?: string, branch?: string, commit?: string, runUrl?: string}} [info]
@@ -165,6 +178,8 @@ export function readBuildInfo(env, now = new Date()) {
  */
 export function buildHtml(images, info = {}) {
     const reportDataJson = buildReportDataJson(images);
+    const count = images.length;
+    const cardsHtml = buildCardsHtml(images);
     const infoParts = [];
     if (info.generatedAt) infoParts.push(`Generated: <time datetime="${escapeHtml(info.generatedAt)}">${escapeHtml(info.generatedAt)}</time>`);
     if (info.trigger) infoParts.push(`Trigger: ${escapeHtml(info.trigger)}`);
@@ -174,7 +189,7 @@ export function buildHtml(images, info = {}) {
         infoParts.push(`<a href="${escapeHtml(info.runUrl)}" target="_blank" rel="noopener noreferrer">CI run</a>`);
     }
     const infoHtml = infoParts.length > 0
-        ? `\n    <p class="meta build-info">${infoParts.join(" · ")}</p>`
+        ? `<p class="meta build-info">${infoParts.join(" · ")}</p>`
         : "";
 
     return `<!DOCTYPE html>
@@ -188,15 +203,17 @@ export function buildHtml(images, info = {}) {
 <body>
   <header>
     <h1>Screenshot Report</h1>
-    <p class="meta">Screenshots: <span id="total-count">0</span></p>${infoHtml}
+    <p class="meta">Screenshots: <span id="total-count">${count}</span></p>${infoHtml}
     <div class="controls">
       <input type="search" id="search" placeholder="Search by file name..." autocomplete="off" aria-label="Search by file name">
-      <span id="result-count" aria-live="polite"></span>
+      <span id="result-count" aria-live="polite">Showing: ${count} / ${count}</span>
     </div>
   </header>
   <main>
-    <div id="empty" role="status">No matching screenshots</div>
-    <div class="gallery" id="gallery"></div>
+    <div id="empty" role="status"${count === 0 ? ' class="visible"' : ""}>No matching screenshots</div>
+    <div class="gallery" id="gallery">
+${cardsHtml}
+    </div>
   </main>
 
   <dialog id="lightbox" aria-labelledby="lightbox-title">

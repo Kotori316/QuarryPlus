@@ -103,6 +103,11 @@ main {
 }
 
 .card {
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    padding: 0;
+    width: 100%;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: var(--card-bg);
@@ -111,6 +116,10 @@ main {
     display: flex;
     flex-direction: column;
     transition: border-color 0.15s ease;
+}
+
+.card[hidden] {
+    display: none;
 }
 
 .card:hover,
@@ -136,6 +145,7 @@ main {
 }
 
 .card-name {
+    display: block;
     padding: 10px 12px;
     font-size: 0.875rem;
     word-break: break-word;

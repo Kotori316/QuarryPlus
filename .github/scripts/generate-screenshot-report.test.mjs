@@ -1,13 +1,16 @@
 import {after, before, describe, it} from "node:test";
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
 import {access, mkdir, mkdtemp, readFile, rm, symlink, writeFile,} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import path from "node:path";
 import {spawn} from "node:child_process";
+import vm from "node:vm";
 import {fileURLToPath} from "node:url";
 
 import {
     assertNoPathOverlap,
+    buildCardsHtml,
     buildHtml,
     buildReportDataJson,
     collectImages,
@@ -381,5 +384,139 @@ describe("buildReportDataJson", () => {
         assert.deepEqual(data.images, [tricky]);
         assert.ok(!html.includes("evil</script>"));
         assert.ok(html.includes("evil\\u003c/script>"));
+    });
+});
+
+/**
+ * @param {string} html
+ * @returns {{ name: string, src: string }[]}
+ */
+function parseCards(html) {
+    return [...html.matchAll(
+        /<button type="button" class="card" data-name="([^"]*)">\s*<span class="thumb-wrap"><img loading="lazy" alt="[^"]*" src="([^"]*)">/g,
+    )].map((m) => ({name: m[1], src: m[2]}));
+}
+
+describe("static cards", () => {
+    it("renders one card per image in order, matching the JSON data", () => {
+        const images = ["b.png", "a.png", "c.png"];
+        const html = buildHtml(images);
+        assert.deepEqual(parseCards(html).map((c) => c.name), images);
+        assert.deepEqual(parseReportData(html).images, images);
+        assert.match(html, /<span id="total-count">3<\/span>/);
+        assert.match(html, /Showing: 3 \/ 3/);
+        assert.doesNotMatch(html, /id="empty"[^>]*class="visible"/);
+    });
+
+    it("escapes names and encodes URLs", () => {
+        const name = `a b"<&>'日本.png`;
+        const html = buildCardsHtml([name]);
+        assert.ok(html.includes(`data-name="a b&quot;&lt;&amp;&gt;&#39;日本.png"`));
+        assert.ok(html.includes(`src="./screenshots/${encodeURIComponent(name).replace(/'/g, "&#39;")}"`));
+        assert.doesNotMatch(html, /<&>/);
+    });
+
+    it("shows the empty state when there are no images", () => {
+        const html = buildHtml([]);
+        assert.equal(parseCards(html).length, 0);
+        assert.match(html, /id="empty" role="status" class="visible"/);
+        assert.match(html, /Showing: 0 \/ 0/);
+    });
+});
+
+describe("app.js", () => {
+    /** Run app.js against a minimal fake DOM built from the generated HTML. */
+    function setup(images) {
+        const html = buildHtml(images);
+        const listeners = {};
+        const makeEl = () => ({
+            textContent: "", href: "", src: "", alt: "", disabled: false, open: false,
+            classList: {
+                toggle() {
+                }, add() {
+                }, remove() {
+                }
+            },
+            addEventListener(type, fn) {
+                (listeners[type] ??= []).push(fn);
+            },
+            showModal() {
+                this.open = true;
+            },
+            close() {
+                this.open = false;
+            },
+        });
+        const els = {};
+        const cards = images.map((name) => ({
+            hidden: false,
+            dataset: {name},
+            closest() {
+                return this;
+            },
+        }));
+        const document = {
+            getElementById(id) {
+                if (id === "report-data") {
+                    return {textContent: html.match(/<script id="report-data"[^>]*>(.*?)<\/script>/s)[1]};
+                }
+                if (id === "gallery") {
+                    const g = makeEl();
+                    g.querySelectorAll = () => cards;
+                    g.addEventListener = (type, fn) => {
+                        (listeners["gallery:" + type] ??= []).push(fn);
+                    };
+                    return (els[id] ??= g);
+                }
+                return (els[id] ??= makeEl());
+            },
+            addEventListener(type, fn) {
+                (listeners["doc:" + type] ??= []).push(fn);
+            },
+        };
+        vm.runInNewContext(
+            readFileSync(new URL("./screenshot-report/app.js", import.meta.url), "utf8"),
+            {
+                document, JSON, Array, String, HTMLImageElement: class {
+                }, encodeURIComponent
+            },
+        );
+        return {els, cards, listeners};
+    }
+
+    it("hides non-matching cards case-insensitively and updates the count", () => {
+        const {els, cards, listeners} = setup(["Home.png", "menu.png", "HOME_2.png"]);
+        els.search.value = " home ";
+        listeners.input[0]();
+        assert.deepEqual(cards.map((c) => c.hidden), [false, true, false]);
+        assert.equal(els["result-count"].textContent, "Showing: 2 / 3");
+        els.search.value = "zzz";
+        listeners.input[0]();
+        assert.equal(els["result-count"].textContent, "Showing: 0 / 3");
+        els.search.value = "";
+        listeners.input[0]();
+        assert.deepEqual(cards.map((c) => c.hidden), [false, false, false]);
+    });
+
+    it("navigates the viewer within the filtered results only", () => {
+        const {els, cards, listeners} = setup(["a1.png", "b.png", "a2.png"]);
+        els.search.value = "a";
+        listeners.input[0]();
+        listeners["gallery:click"][0]({target: cards[0]});
+        assert.equal(els["lightbox-title"].textContent, "a1.png");
+        assert.equal(els["lightbox-position"].textContent, "1 / 2");
+        assert.equal(els["prev-image"].disabled, true);
+        listeners["doc:keydown"][0]({
+            key: "ArrowRight", preventDefault() {
+            }
+        });
+        assert.equal(els["lightbox-title"].textContent, "a2.png");
+        assert.equal(els["lightbox-position"].textContent, "2 / 2");
+        assert.equal(els["next-image"].disabled, true);
+        listeners["doc:keydown"][0]({
+            key: "ArrowRight", preventDefault() {
+            }
+        });
+        assert.equal(els["lightbox-title"].textContent, "a2.png");
     });
 });

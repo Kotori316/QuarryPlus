@@ -3,8 +3,8 @@ const {images} = JSON.parse(
 );
 
 const gallery = document.getElementById("gallery");
+const cards = Array.from(gallery.querySelectorAll(".card"));
 const searchInput = document.getElementById("search");
-const totalCount = document.getElementById("total-count");
 const resultCount = document.getElementById("result-count");
 const emptyEl = document.getElementById("empty");
 const dialog = document.getElementById("lightbox");
@@ -21,8 +21,6 @@ const state = {
     visibleImages: images.slice(),
     currentIndex: -1,
 };
-
-totalCount.textContent = String(images.length);
 
 function imageSrc(name) {
     return "./screenshots/" + encodeURIComponent(name);
@@ -86,73 +84,42 @@ function onLightboxKeydown(e) {
     }
 }
 
-function render(list) {
-    state.visibleImages = list;
-    gallery.replaceChildren();
-
-    if (list.length === 0) {
-        emptyEl.classList.add("visible");
-        resultCount.textContent = "Showing: 0 / " + images.length;
-        return;
-    }
-
-    emptyEl.classList.remove("visible");
-    resultCount.textContent = "Showing: " + list.length + " / " + images.length;
-
-    const frag = document.createDocumentFragment();
-    for (const name of list) {
-        const card = document.createElement("article");
-        card.className = "card";
-        card.tabIndex = 0;
-        card.setAttribute("role", "button");
-        card.setAttribute("aria-label", name);
-
-        const thumbWrap = document.createElement("div");
-        thumbWrap.className = "thumb-wrap";
-
-        const img = document.createElement("img");
-        img.loading = "lazy";
-        img.alt = name;
-        img.src = imageSrc(name);
-        img.addEventListener("error", () => {
-            img.removeAttribute("src");
-            img.alt = "Failed to load: " + name;
-        });
-
-        thumbWrap.appendChild(img);
-
-        const nameEl = document.createElement("div");
-        nameEl.className = "card-name";
-        nameEl.textContent = name;
-
-        card.appendChild(thumbWrap);
-        card.appendChild(nameEl);
-
-        const activate = () => openLightbox(name);
-        card.addEventListener("click", activate);
-        card.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                activate();
-            }
-        });
-
-        frag.appendChild(card);
-    }
-    gallery.appendChild(frag);
-}
-
-function filterImages(query) {
+function applyFilter(query) {
     const q = query.trim().toLowerCase();
-    if (!q) {
-        return images.slice();
+    state.visibleImages = [];
+    for (const card of cards) {
+        const match = !q || card.dataset.name.toLowerCase().includes(q);
+        card.hidden = !match;
+        if (match) {
+            state.visibleImages.push(card.dataset.name);
+        }
     }
-    return images.filter((name) => name.toLowerCase().includes(q));
+    const shown = state.visibleImages.length;
+    emptyEl.classList.toggle("visible", shown === 0);
+    resultCount.textContent = "Showing: " + shown + " / " + images.length;
 }
 
-searchInput.addEventListener("input", () => {
-    render(filterImages(searchInput.value));
+searchInput.addEventListener("input", () => applyFilter(searchInput.value));
+
+gallery.addEventListener("click", (e) => {
+    const card = e.target.closest(".card");
+    if (card) {
+        openLightbox(card.dataset.name);
+    }
 });
+
+// "error" does not bubble, so listen in the capture phase.
+gallery.addEventListener(
+    "error",
+    (e) => {
+        const img = e.target;
+        if (img instanceof HTMLImageElement) {
+            img.removeAttribute("src");
+            img.alt = "Failed to load: " + img.alt;
+        }
+    },
+    true,
+);
 
 closeBtn.addEventListener("click", () => dialog.close());
 prevBtn.addEventListener("click", showPrev);
@@ -164,5 +131,3 @@ dialog.addEventListener("click", (e) => {
         dialog.close();
     }
 });
-
-render(images.slice());
