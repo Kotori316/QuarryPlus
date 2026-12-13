@@ -5,6 +5,12 @@
  * Required env:
  *   SCREENSHOT_DIR - directory containing screenshot images
  *   REPORT_DIR     - output directory for index.html and copied images
+ *
+ * Optional env (shown in the report header; "local" / "unknown" when unset):
+ *   REPORT_TRIGGER - what triggered the run (e.g. push, pull_request, workflow_dispatch)
+ *   REPORT_BRANCH  - branch name
+ *   REPORT_COMMIT  - commit hash
+ *   REPORT_RUN_URL - URL of the CI run (optional link)
  */
 
 import {copyFile, lstat, mkdir, readdir, rm, writeFile,} from "node:fs/promises";
@@ -122,12 +128,54 @@ export function buildReportDataJson(images) {
 }
 
 /**
- * Build the report HTML document (structure + data only).
- * @param {string[]} images file names only
+ * @param {string} value
  * @returns {string}
  */
-export function buildHtml(images) {
+export function escapeHtml(value) {
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+/**
+ * Read build info from env. Missing values fall back to dummy values.
+ * @param {NodeJS.ProcessEnv} env
+ * @param {Date} [now]
+ * @returns {{generatedAt: string, trigger: string, branch: string, commit: string, runUrl: string}}
+ */
+export function readBuildInfo(env, now = new Date()) {
+    const pick = (v, fallback) => (v && String(v).trim() !== "" ? String(v).trim() : fallback);
+    return {
+        generatedAt: now.toISOString(),
+        trigger: pick(env.REPORT_TRIGGER, "local"),
+        branch: pick(env.REPORT_BRANCH, "local"),
+        commit: pick(env.REPORT_COMMIT, "unknown"),
+        runUrl: pick(env.REPORT_RUN_URL, ""),
+    };
+}
+
+/**
+ * Build the report HTML document (structure + data only).
+ * @param {string[]} images file names only
+ * @param {{generatedAt?: string, trigger?: string, branch?: string, commit?: string, runUrl?: string}} [info]
+ * @returns {string}
+ */
+export function buildHtml(images, info = {}) {
     const reportDataJson = buildReportDataJson(images);
+    const infoParts = [];
+    if (info.generatedAt) infoParts.push(`Generated: <time datetime="${escapeHtml(info.generatedAt)}">${escapeHtml(info.generatedAt)}</time>`);
+    if (info.trigger) infoParts.push(`Trigger: ${escapeHtml(info.trigger)}`);
+    if (info.branch) infoParts.push(`Branch: ${escapeHtml(info.branch)}`);
+    if (info.commit) infoParts.push(`Commit: <code>${escapeHtml(info.commit)}</code>`);
+    if (info.runUrl && /^https?:\/\//.test(info.runUrl)) {
+        infoParts.push(`<a href="${escapeHtml(info.runUrl)}" target="_blank" rel="noopener noreferrer">CI run</a>`);
+    }
+    const infoHtml = infoParts.length > 0
+        ? `\n    <p class="meta build-info">${infoParts.join(" · ")}</p>`
+        : "";
 
     return `<!DOCTYPE html>
 <html lang="en">
@@ -140,7 +188,7 @@ export function buildHtml(images) {
 <body>
   <header>
     <h1>Screenshot Report</h1>
-    <p class="meta">Screenshots: <span id="total-count">0</span></p>
+    <p class="meta">Screenshots: <span id="total-count">0</span></p>${infoHtml}
     <div class="controls">
       <input type="search" id="search" placeholder="Search by file name..." autocomplete="off" aria-label="Search by file name">
       <span id="result-count" aria-live="polite"></span>
@@ -215,10 +263,10 @@ export async function assertScreenshotDir(screenshotDir) {
 
 /**
  * Generate the full report.
- * @param {{ screenshotDir: string, reportDir: string }} options absolute paths
+ * @param {{ screenshotDir: string, reportDir: string, info: object }} options absolute paths
  * @returns {Promise<{ images: string[], indexPath: string }>}
  */
-export async function generateReport({screenshotDir, reportDir}) {
+export async function generateReport({screenshotDir, reportDir, info}) {
     await assertScreenshotDir(screenshotDir);
     assertNoPathOverlap(screenshotDir, reportDir);
 
@@ -238,7 +286,7 @@ export async function generateReport({screenshotDir, reportDir}) {
     const indexPath = path.join(reportDir, "index.html");
     const stylePath = path.join(reportDir, "style.css");
     const appPath = path.join(reportDir, "app.js");
-    const html = buildHtml(images);
+    const html = buildHtml(images, info);
     try {
         await writeFile(indexPath, html, "utf8");
         await copyFile(STYLE_SRC, stylePath);
@@ -259,6 +307,7 @@ async function main() {
         const {images, indexPath} = await generateReport({
             screenshotDir,
             reportDir,
+            info: readBuildInfo(process.env),
         });
         console.log("Screenshot report generated successfully.");
         console.log(`Images: ${images.length}`);

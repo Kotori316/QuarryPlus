@@ -84,6 +84,10 @@ jobs:
         env:
           SCREENSHOT_DIR: fabric/run-client/screenshots
           REPORT_DIR: fabric/run-client/screenshot-report
+          REPORT_TRIGGER: ${{ github.event_name }}
+          REPORT_BRANCH: ${{ github.head_ref || github.ref_name }}
+          REPORT_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+          REPORT_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: node .github/scripts/generate-screenshot-report.mjs
       - name: Upload screenshots
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
