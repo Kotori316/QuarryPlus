@@ -25,6 +25,15 @@ jobs:
       DISABLE_NEOFORGE: true
     steps:
       - run: cat /etc/apt/apt-mirrors.txt || true
+      - run: |
+          echo "=== 1. System Manufacturer ==="
+          sudo dmidecode -s system-manufacturer 2>/dev/null || echo "dmidecode failed or not available"
+          echo "=== 2. IP Link Show ==="
+          ip link show || true
+          echo "=== 3. Hypervisor Info ==="
+          lscpu | grep -i hypervisor || lscpu || true
+          echo "=== 4. Loaded Kernel Modules ==="
+          lsmod || true
       # The runner has no GPU. mesa-vulkan-drivers provides the software Vulkan driver (lavapipe) and xvfb provides the display.
       - name: Install dependencies
         run: sudo apt-get update && sudo apt-get install -y xvfb libopenal1 mesa-vulkan-drivers libatomic1
