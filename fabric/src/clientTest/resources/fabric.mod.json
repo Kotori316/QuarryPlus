@@ -13,6 +13,7 @@
       "com.yogpc.qp.fabric.client.test.ChunkMarkerGuiClientTest",
       "com.yogpc.qp.fabric.client.test.DebugStorageGuiClientTest",
       "com.yogpc.qp.fabric.client.test.FlexibleMarkerGuiClientTest",
+      "com.yogpc.qp.fabric.client.test.MarkerPlusClientTest",
       "com.yogpc.qp.fabric.client.test.MoverGuiClientTest",
       "com.yogpc.qp.fabric.client.test.PlacerGuiClientTest",
       "com.yogpc.qp.fabric.client.test.RemotePlacerGuiClientTest",
