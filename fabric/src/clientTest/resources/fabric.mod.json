@@ -16,7 +16,8 @@
       "com.yogpc.qp.fabric.client.test.MoverGuiClientTest",
       "com.yogpc.qp.fabric.client.test.PlacerGuiClientTest",
       "com.yogpc.qp.fabric.client.test.RemotePlacerGuiClientTest",
-      "com.yogpc.qp.fabric.client.test.SolidFuelQuarryGuiClientTest"
+      "com.yogpc.qp.fabric.client.test.SolidFuelQuarryGuiClientTest",
+      "com.yogpc.qp.fabric.client.test.SolidFuelQuarryLavaGuiClientTest"
     ]
   }
 }
