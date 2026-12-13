@@ -112,6 +112,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
+      pull-requests: write
     steps:
       - name: Download screenshot report
         id: download-report
@@ -146,3 +147,12 @@ jobs:
           REPORT_DIR: report
           DESTINATION: "s3://kotori316-vrt-quarry-plus/${{ github.sha }}/"
         run: aws s3 sync "$REPORT_DIR/" "$DESTINATION" --delete --endpoint-url "$AWS_ENDPOINT_URL"
+      - name: Comment report URL on pull request
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPORT_URL: "https://quarryplus.vrt.kotori316.com/${{ github.sha }}/index.html"
+        run: |
+          gh pr comment "$PR_NUMBER" --edit-last --create-if-none --body "Client test screenshot report: $REPORT_URL"
