@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "quarryplus_client_test",
+  "version": "1.0.0",
+  "name": "QuarryPlus Client Test",
+  "license": "All rights reserved",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "com.yogpc.qp.fabric.client.test.LoadClientTest",
+      "com.yogpc.qp.fabric.client.test.PlaceQuarryClientTest",
+      "com.yogpc.qp.fabric.client.test.AdvPumpGuiClientTest",
+      "com.yogpc.qp.fabric.client.test.AdvQuarryGuiClientTest",
+      "com.yogpc.qp.fabric.client.test.ChunkMarkerGuiClientTest",
+      "com.yogpc.qp.fabric.client.test.DebugStorageGuiClientTest",
+      "com.yogpc.qp.fabric.client.test.FlexibleMarkerGuiClientTest",
+      "com.yogpc.qp.fabric.client.test.MoverGuiClientTest",
+      "com.yogpc.qp.fabric.client.test.PlacerGuiClientTest",
+      "com.yogpc.qp.fabric.client.test.RemotePlacerGuiClientTest",
+      "com.yogpc.qp.fabric.client.test.SolidFuelQuarryGuiClientTest"
+    ]
+  }
+}

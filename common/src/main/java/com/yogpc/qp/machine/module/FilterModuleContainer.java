@@ -43,11 +43,7 @@ public final class FilterModuleContainer extends AbstractContainerMenu {
         }
 
         // Player
-        for (int l = 0; l < 3; ++l) {
-            for (int j1 = 0; j1 < 9; ++j1) {
-                this.addSlot(new Slot(player.getInventory(), j1 + l * 9 + 9, 8 + j1 * oneBox, 103 + l * oneBox + i, Slot.Section.INVENTORY));
-            }
-        }
+        addInventoryExtendedSlots(player.getInventory(), 8, 103 + i);
         for (int i1 = 0; i1 < 9; ++i1) {
             this.addSlot(new NotPickUpSlot(player.getInventory(), i1, 8 + i1 * oneBox, 161 + i));
         }

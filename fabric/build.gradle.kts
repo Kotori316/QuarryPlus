@@ -6,6 +6,20 @@ plugins {
     id("com.kotori316.dg")
 }
 
+sourceSets {
+    create("clientTest") {
+        val s = this
+        project.configurations {
+            named(s.compileClasspathConfigurationName) {
+                extendsFrom(project.configurations.compileClasspath.get())
+            }
+            named(s.runtimeClasspathConfigurationName) {
+                extendsFrom(project.configurations.runtimeClasspath.get())
+            }
+        }
+    }
+}
+
 loom {
     runs {
         configureEach {
@@ -48,6 +62,17 @@ loom {
             )
             sourceSet = "gameTest"
         }
+        create("gameTestClient") {
+            client()
+            displayName = "Client GameTest"
+            runDirectory = project.file("run-client")
+            systemProperties.put("mixin.debug.export", "false")
+            systemProperties.put("fabric.client.gametest", "")
+            systemProperties.put("fabric.client.gametest.disableNetworkSynchronizer", "true")
+            // Allow software Vulkan (llvmpipe/lavapipe) so the test can run on machines without GPU.
+            systemProperties.put("renderpearl.vulkan.allowcpudevice", "true")
+            sourceSet = "clientTest"
+        }
     }
 }
 
@@ -69,6 +94,10 @@ dependencies {
     implementation(libs.config.toml)
     include(libs.config.core)
     include(libs.config.toml)
+
+    "clientTestImplementation"(project.sourceSets.main.get().output)
+    "clientTestImplementation"(platform(libs.junit))
+    "clientTestImplementation"(libs.jupiter.core)
 
     testImplementation(libs.fabric.junit)
     testImplementation(platform(libs.junit))

@@ -8,7 +8,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.Objects;
@@ -28,15 +27,7 @@ public class AdvQuarryContainer extends AbstractContainerMenu {
         this.imageWidth = 176;
         this.imageHeight = 200;
 
-        for (int k = 0; k < 3; ++k) {
-            for (int i1 = 0; i1 < 9; ++i1) {
-                this.addSlot(new Slot(player.getInventory(), i1 + k * 9 + 9, 8 + i1 * 18, this.imageHeight - 82 + k * 18, Slot.Section.INVENTORY));
-            }
-        }
-
-        for (int l = 0; l < 9; ++l) {
-            this.addSlot(new Slot(player.getInventory(), l, 8 + l * 18, this.imageHeight - 24, Slot.Section.HOTBAR));
-        }
+        addStandardInventorySlots(player.getInventory(), 8, this.imageHeight - 82);
         if (!player.level().isClientSide()) {
             PlatformAccess.getAccess().packetHandler().sendToClientPlayer(new ClientSyncMessage(quarry), (ServerPlayer) player);
         }

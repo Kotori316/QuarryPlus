@@ -20,21 +20,10 @@ public final class MoverContainer extends AbstractContainerMenu {
         super(PlatformAccess.getAccess().registerObjects().moverContainer().get(), syncId);
         entity = Objects.requireNonNull((MoverEntity) inventory.player.level().getBlockEntity(pos));
 
-        int row;
-        int col;
-        for (col = 0; col < 2; ++col) {
-            addSlot(new SlotContainer(this.entity.inventory, col, 8 + col * 144, 40));
-        }
+        addSlot(new SlotContainer(this.entity.inventory, 0, 8, 40, Slot.Section.INPUT, true));
+        addSlot(new SlotContainer(this.entity.inventory, 1, 8 + 144, 40, Slot.Section.SECOND_INPUT, true));
 
-        for (row = 0; row < 3; ++row) {
-            for (col = 0; col < 9; ++col) {
-                addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 104 + row * 18, Slot.Section.INVENTORY));
-            }
-        }
-
-        for (col = 0; col < 9; ++col) {
-            addSlot(new Slot(inventory, col, 8 + col * 18, 162, Slot.Section.HOTBAR));
-        }
+        addStandardInventorySlots(inventory, 8, 104);
         entity.syncToClient();
     }
 

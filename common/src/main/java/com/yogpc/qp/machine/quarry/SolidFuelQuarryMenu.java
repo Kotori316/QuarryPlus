@@ -31,15 +31,7 @@ public class SolidFuelQuarryMenu extends AbstractContainerMenu {
         allSlots = quarry.fuelContainer.getContainerSize();
         addSlot(new SlotContainer(quarry.fuelContainer, 0, 44, 27));
 
-        final int oneBox = 18;
-        for (int h = 0; h < 3; h++) {
-            for (int v = 0; v < 9; v++) {
-                this.addSlot(new Slot(inventory, v + h * 9 + 9, 8 + v * oneBox, 84 + h * oneBox, Slot.Section.INVENTORY));
-            }
-        }
-        for (int vertical = 0; vertical < 9; vertical++) {
-            this.addSlot(new Slot(inventory, vertical, 8 + vertical * oneBox, 142, Slot.Section.HOTBAR));
-        }
+        addStandardInventorySlots(inventory, 8, 84);
     }
 
     @Override
