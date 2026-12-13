@@ -7,7 +7,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
@@ -21,15 +20,7 @@ public final class QuarryMenuFabric extends AbstractContainerMenu {
     public QuarryMenuFabric(int id, Inventory inventory, BlockPos pos) {
         super(PlatformAccessFabric.RegisterObjectsFabric.QUARRY_MENU, id);
         this.quarry = Objects.requireNonNull((QuarryEntityFabric) inventory.player.level().getBlockEntity(pos));
-        final int oneBox = 18;
-        for (int h = 0; h < 3; h++) {
-            for (int v = 0; v < 9; v++) {
-                addSlot(new Slot(inventory, v + h * 9 + 9, 8 + v * oneBox, 84 + h * oneBox, Slot.Section.INVENTORY));
-            }
-        }
-        for (int vertical = 0; vertical < 9; vertical++) {
-            addSlot(new Slot(inventory, vertical, 8 + vertical * oneBox, 142, Slot.Section.HOTBAR));
-        }
+        addStandardInventorySlots(inventory, 8, 84);
         quarry.syncToClient();
     }
 
