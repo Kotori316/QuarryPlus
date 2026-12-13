@@ -15,7 +15,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 /// Moves an enchantment from a pickaxe to a quarry in the mover GUI.
 ///
@@ -88,6 +88,43 @@ public final class MoverGuiClientTest implements GuiBlockClientTest {
         moveCursorToSlot(context, RIGHT_SLOT_X, RIGHT_SLOT_Y);
         context.waitTicks(WAIT_TICKS);
         context.takeScreenshot("quarryplus_mover_5_tooltip_after_center_click");
+
+        // Move all the enchantments. Unbreaking is the shown one, and it has the last level in the pickaxe.
+        var unbreakingName = buttonMessage(context);
+        GuiClientTestHelper.clickWidget(context, isEnchantmentButton(), 0, 0.5);
+        context.waitTicks(WAIT_TICKS);
+        var nextName = buttonMessage(context);
+        context.takeScreenshot("quarryplus_mover_6_unbreaking_moved_all");
+        assertNotEquals(unbreakingName, nextName, "The shown enchantment must change after all levels of it are moved.");
+        assertFalse(nextName.isEmpty(), "Other enchantments remain.");
+
+        // Fortune (3 levels) and efficiency (5 levels) remain.
+        for (int i = 0; i < 8; i++) {
+            GuiClientTestHelper.clickWidget(context, isEnchantmentButton(), 0, 0.5);
+            context.waitTicks(5);
+        }
+        context.waitTicks(WAIT_TICKS);
+        context.takeScreenshot("quarryplus_mover_7_all_moved");
+        assertEquals("", buttonMessage(context), "Nothing to move.");
+        singleplayer.getServer().runOnServer(server -> {
+            var menu = server.getPlayerList().getPlayers().getFirst().containerMenu;
+            var left = EnchantmentHelper.getEnchantmentsForCrafting(menu.getSlot(LEFT_SLOT).getItem());
+            var right = EnchantmentHelper.getEnchantmentsForCrafting(menu.getSlot(RIGHT_SLOT).getItem());
+            LOGGER.info("Enchantments after all moved. left={}, right={}", left, right);
+            assertTrue(left.isEmpty(), "Enchantments of the pickaxe: " + left);
+            assertEquals(3, right.size(), "Enchantments of the quarry: " + right);
+        });
+    }
+
+    /// The text of the enchantment button.
+    private static String buttonMessage(ClientGameTestContext context) {
+        var message = new AtomicReference<String>();
+        context.runOnClient(client -> message.set(client.gui.screen().children().stream()
+            .filter(AbstractWidget.class::isInstance).map(AbstractWidget.class::cast)
+            .filter(isEnchantmentButton())
+            .findFirst().orElseThrow()
+            .getMessage().getString()));
+        return message.get();
     }
 
     /// Check on the server that unbreaking moved from the pickaxe to the quarry.
