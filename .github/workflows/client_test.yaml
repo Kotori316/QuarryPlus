@@ -63,13 +63,36 @@ jobs:
         run: |
           ! test -d "fabric/run-client/crash-reports"
       - name: List screenshots
+        if: ${{ !cancelled() }}
         run: ls -alR fabric/run-client/screenshots
+      - name: Setup Node.js
+        if: ${{ !cancelled() }}
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+      - name: Test screenshot report generator
+        if: ${{ !cancelled() }}
+        run: node --test .github/scripts/generate-screenshot-report.test.mjs
+      - name: Generate screenshot report
+        if: ${{ !cancelled() }}
+        env:
+          SCREENSHOT_DIR: fabric/run-client/screenshots
+          REPORT_DIR: fabric/run-client/screenshot-report
+        run: node .github/scripts/generate-screenshot-report.mjs
       - name: Upload screenshots
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: QuarryPlus-client-test-screenshots-${{ github.run_number }}
           path: fabric/run-client/screenshots
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload screenshot report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: QuarryPlus-client-test-screenshot-report-${{ github.run_number }}
+          path: fabric/run-client/screenshot-report
           if-no-files-found: error
           retention-days: 7
       - name: Upload logs
