@@ -66,6 +66,7 @@ loom {
             client()
             displayName = "Client GameTest"
             runDirectory = project.file("run-client")
+            systemProperties.put("mixin.debug.export", "false")
             systemProperties.put("fabric.client.gametest", "")
             systemProperties.put("fabric.client.gametest.disableNetworkSynchronizer", "true")
             // Allow software Vulkan (llvmpipe/lavapipe) so the test can run on machines without GPU.
