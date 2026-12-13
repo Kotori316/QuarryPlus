@@ -73,6 +73,7 @@ public final class ItemConverterGameTest {
             Identifier.fromNamespaceAndPath("minecraft", "stone"),
             Identifier.fromNamespaceAndPath("minecraft", "cobblestone"),
             Identifier.fromNamespaceAndPath("minecraft", "deepslate"),
+            Identifier.fromNamespaceAndPath("minecraft", "cobbled_deepslate"),
             Identifier.fromNamespaceAndPath("minecraft", "granite"),
             Identifier.fromNamespaceAndPath("minecraft", "diorite"),
             Identifier.fromNamespaceAndPath("minecraft", "andesite"),

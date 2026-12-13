@@ -110,6 +110,7 @@ public record ItemConverter(List<Conversion> conversions) {
                 stack.is(ItemTags.DIRT)
                     || stack.is(BlockItemTags.GRASS_BLOCKS.item())
                     || stack.is(Items.COBBLESTONE)
+                    || stack.is(Items.COBBLED_DEEPSLATE)
                     || stack.is(Items.SANDSTONE)
                     || stack.is(Items.RED_SANDSTONE)
             ) {
