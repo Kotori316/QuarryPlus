@@ -1,6 +1,6 @@
 [versions]
 minecraft = "26.4"
-forge = "26.4-67.0.2"
+forge = "26.4-67.0.4"
 eventbus_forge = "7.0.7"
 fabric_api = "0.169.3+26.4"
 fabric_loader = "0.20.1"
