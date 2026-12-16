@@ -21,7 +21,7 @@ public final class FluidAccessNeoForge implements PlatformAccess.FluidAccess {
     @Override
     public FluidStackLike getFluidInItem(ItemStack stack) {
         if (stack.getItem() instanceof BucketItem bucketItem && !stack.is(Items.BUCKET)) {
-            return new FluidStackLike(bucketItem.content, FluidStackLikeUnit.ONE_BUCKET, DataComponentPatch.EMPTY);
+            return new FluidStackLike(bucketItem.getContent(), FluidStackLikeUnit.ONE_BUCKET, DataComponentPatch.EMPTY);
         }
         return FluidStackLike.EMPTY;
     }
