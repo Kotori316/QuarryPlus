@@ -44,7 +44,6 @@ jobs:
           java-version: '25.0.5+100000002.0.LTS'
       - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - run: chmod +x ./gradlew
-      - uses: ./.github/actions/setup-maven-central-mirror
       # Restore the cache saved by the "platforms" job (platform: fabric) of gradle.yml. This workflow never saves the cache.
       # The key must be the same as the one in gradle.yml.
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

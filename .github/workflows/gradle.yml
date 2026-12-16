@@ -35,7 +35,6 @@ jobs:
             ${{ github.base_ref || github.ref_name }}-assemble-gradle-${{ runner.os }}-
       - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - run: chmod +x ./gradlew
-      - uses: ./.github/actions/setup-maven-central-mirror
       - run: ./gradlew assemble --scan
       - run: ./gradlew data checkReleaseVersion --no-parallel
       - name: Save Gradle cache
@@ -95,7 +94,6 @@ jobs:
           add-job-summary: 'never'
           cache-disabled: 'true'
       - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
-      - uses: ./.github/actions/setup-maven-central-mirror
       - run: ls -al && whoami
       - name: Compile main ${{ matrix.platform }}
         run: ./gradlew :${{ matrix.platform }}:classes
