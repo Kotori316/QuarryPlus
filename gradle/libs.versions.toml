@@ -7,7 +7,7 @@ fabric_loader = "0.20.1"
 neoforge = "26.4.0.25-beta"
 fabric_version_checker = "3.0.2"
 
-du = "26.4.1-SNAPSHOT"
+du = "26.4.1"
 
 scala = "3.10.1"
 
