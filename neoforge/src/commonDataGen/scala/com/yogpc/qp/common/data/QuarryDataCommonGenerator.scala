@@ -32,14 +32,12 @@ object QuarryDataCommonGenerator {
   @SubscribeEvent
   def onEvent(event: GatherDataEvent.Client): Unit = {
     QuarryPlus.LOGGER.info("Start common data generation")
-    event.addProvider(StateAndModelProvider(event.getGenerator.getPackOutput))
-    event.addProvider(QuarrySpriteSourceProvider(event.getGenerator.getPackOutput, event.getWorldLookupProvider))
-    event.addProvider(PackMetadataGenerator.forFeaturePack(event.getGenerator.getPackOutput, Component.literal("QuarryPlus Resource")))
+    event.addProvider(output => StateAndModelProvider(output.withModId(QuarryPlus.modID)))
+    event.addProvider((output, lookup) => QuarrySpriteSourceProvider(output.withModId(QuarryPlus.modID), lookup))
+    event.addProvider(output => PackMetadataGenerator.forFeaturePack(output.withModId(QuarryPlus.modID), Component.literal("QuarryPlus Resource")))
 
-    val blockTag = QuarryBlockTagProvider(event.getGenerator.getPackOutput, event.getWorldLookupProvider)
-    val itemTag = QuarryItemTagProvider(event.getGenerator.getPackOutput, event.getWorldLookupProvider)
-    event.addProvider(blockTag)
-    event.addProvider(itemTag)
-    event.addProvider(QuarryEnchantmentTagProvider(event.getGenerator.getPackOutput, event.getWorldLookupProvider))
+    event.addProvider((output, lookup) => QuarryBlockTagProvider(output.withModId(QuarryPlus.modID), lookup))
+    event.addProvider((output, lookup) => QuarryItemTagProvider(output.withModId(QuarryPlus.modID), lookup))
+    event.addProvider((output, lookup) => QuarryEnchantmentTagProvider(output.withModId(QuarryPlus.modID), lookup))
   }
 }

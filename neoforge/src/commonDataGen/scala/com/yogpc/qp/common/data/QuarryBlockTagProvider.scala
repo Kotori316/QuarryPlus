@@ -1,6 +1,6 @@
 package com.yogpc.qp.common.data
 
-import com.yogpc.qp.{PlatformAccess, QuarryPlus}
+import com.yogpc.qp.PlatformAccess
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.Registries
 import net.minecraft.data.PackOutput
@@ -11,7 +11,7 @@ import net.neoforged.neoforge.common.data.BlockTagsProvider
 import java.util.concurrent.CompletableFuture
 
 class QuarryBlockTagProvider(output: PackOutput, lookupProvider: CompletableFuture[HolderLookup.Provider])
-  extends BlockTagsProvider(output, lookupProvider, QuarryPlus.modID) {
+  extends BlockTagsProvider(output, lookupProvider) {
 
   override def addTags(provider: HolderLookup.Provider): Unit = {
     val holder = PlatformAccess.getAccess.registerObjects()

@@ -4,7 +4,6 @@ import com.google.gson.JsonPrimitive;
 import com.mojang.math.Quadrant;
 import com.mojang.serialization.JsonOps;
 import com.yogpc.qp.PlatformAccess;
-import com.yogpc.qp.QuarryPlus;
 import com.yogpc.qp.machine.QpBlock;
 import com.yogpc.qp.machine.QpBlockProperty;
 import com.yogpc.qp.machine.QpItem;
@@ -29,7 +28,7 @@ import java.util.List;
 
 final class StateAndModelProvider extends ModelProvider {
     StateAndModelProvider(PackOutput output) {
-        super(output, QuarryPlus.modID);
+        super(output);
     }
 
     private Material blockTexture(String name) {

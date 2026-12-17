@@ -9,7 +9,7 @@ import net.neoforged.neoforge.client.data.SpriteSourceProvider
 import java.util.concurrent.CompletableFuture
 
 class QuarrySpriteSourceProvider(output: PackOutput, lookupProvider: CompletableFuture[HolderLookup.Provider])
-  extends SpriteSourceProvider(output, lookupProvider, QuarryPlus.modID) {
+  extends SpriteSourceProvider(output, lookupProvider) {
 
   override def gather(): Unit = {
     atlas(AtlasIds.BLOCKS)

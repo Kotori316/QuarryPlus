@@ -11,7 +11,7 @@ import net.neoforged.neoforge.common.data.ItemTagsProvider
 import java.util.concurrent.CompletableFuture
 
 class QuarryItemTagProvider(output: PackOutput, lookupProvider: CompletableFuture[HolderLookup.Provider])
-  extends ItemTagsProvider(output, lookupProvider, QuarryPlus.modID) {
+  extends ItemTagsProvider(output, lookupProvider) {
 
   override def addTags(provider: HolderLookup.Provider): Unit = {
     val holder = PlatformAccess.getAccess.registerObjects()
