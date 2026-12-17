@@ -137,7 +137,7 @@ repositories {
         name = "FabricMC"
         url = uri("https://maven.fabricmc.net/")
         content {
-            includeGroup("net.fabricmc")
+            includeGroupAndSubgroups("net.fabricmc")
         }
     }
     maven {
