@@ -2,7 +2,7 @@
 minecraft = "26.4"
 forge = "26.4-67.0.4"
 eventbus_forge = "7.0.7"
-fabric_api = "0.169.3+26.4"
+fabric_api = "0.169.4+26.4"
 fabric_loader = "0.20.1"
 neoforge = "26.4.0.31-beta"
 fabric_version_checker = "3.0.2"
