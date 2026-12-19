@@ -143,8 +143,15 @@ repositories {
     maven {
         name = "GoogleMirror"
         url = uri("https://maven-central.storage-download.googleapis.com/maven2")
+        content {
+            excludeGroup("net.minecraft")
+        }
     }
-    mavenCentral()
+    mavenCentral() {
+        content {
+            excludeGroup("net.minecraft")
+        }
+    }
     mavenLocal()
 }
 
