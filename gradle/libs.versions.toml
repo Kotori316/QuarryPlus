@@ -17,7 +17,7 @@ slp_fabric = "7.0.0"
 slp_neoforge = "7.0.0-mc26.4-3.10.1"
 jei_forge = "31.15.0.82"
 jei_fabric = "32.5.0.10"
-jei_neoforge = "32.5.0.10"
+jei_neoforge = "32.5.0.16"
 
 night-config = "3.9.0"
 
