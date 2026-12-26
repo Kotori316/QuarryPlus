@@ -4,7 +4,7 @@ forge = "26.4.1-68.0.1"
 eventbus_forge = "7.0.7"
 fabric_api = "0.170.1+26.4.1"
 fabric_loader = "0.20.1"
-neoforge = "26.4.1.4-beta"
+neoforge = "26.4.1.5-beta"
 fabric_version_checker = "3.0.2"
 
 du = "26.4.3-SNAPSHOT"
